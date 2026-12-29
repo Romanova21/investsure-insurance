@@ -268,6 +268,15 @@ mark.todo{background:var(--todo-bg);color:var(--todo-ink);border:1px dashed curr
 .article-meta{font-size:14.5px;color:var(--ink-2);margin-top:-10px;margin-bottom:28px}
 
 /* ---------- quotes / compare prices ---------- */
+/* product switch: two large tabs above the form */
+.ptabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px;margin:0 0 30px;background:var(--sand-2);border-radius:var(--radius)}
+.ptab{display:grid;gap:4px;min-height:74px;padding:14px 18px;border:2px solid transparent;border-radius:16px;background:transparent;color:var(--ink-2);font:inherit;text-align:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ptab .ptab-t{font-family:var(--head);font-weight:600;font-size:18px;line-height:1.25;color:inherit}
+.ptab .ptab-s{font-size:13.5px;line-height:1.35}
+.ptab:hover{color:var(--navy-text)}
+.ptab[aria-selected="true"]{background:var(--surface);color:var(--navy-text);border-color:var(--navy-text);box-shadow:var(--shadow)}
+.ptab:focus-visible{outline:3px solid var(--navy-text);outline-offset:2px}
+@media (max-width:560px){.ptabs{grid-template-columns:minmax(0,1fr)}.ptab{min-height:0;padding:12px 14px}.ptab .ptab-t{font-size:16.5px}}
 .quote-grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:start}
 @media (min-width:900px){.quote-grid{grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:36px}}
 .quote-grid>*{min-width:0}
@@ -283,6 +292,8 @@ mark.todo{background:var(--todo-bg);color:var(--todo-ink);border:1px dashed curr
 .qform .opt{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;cursor:pointer;padding:4px 0}
 .qform .opt input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--navy)}
 .qform .hint{font-size:13.5px;color:var(--ink-2);margin:0}
+.qform .hint--auto{padding:10px 12px;background:var(--sand);border-radius:var(--radius-sm);color:var(--ink)}
+.qform [hidden],.qform[hidden],.shead[hidden],.disclaimer[hidden]{display:none}  /* fieldset/.field/.hint set display:grid above, which would beat the UA [hidden] rule */
 .qform .qsummary{font-size:14.5px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px;margin:0}
 .qerr{border:1.5px solid var(--error);background:var(--surface);color:var(--ink);border-radius:var(--radius-sm);padding:16px 18px;font-size:15.5px}
 .qerr b{color:var(--error)}

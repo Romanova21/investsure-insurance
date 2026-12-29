@@ -37,7 +37,7 @@
       "agentLink": "https://www.desttravel.com/?id=b29f1893-7c82-452a-a89f-6521037edaa4#/insuranceproducts/travelleisureinsurance/quote/planprofile",
       "buyLabel": "Get a quote at Destination",
       "includes": [],
-      "notes": "Rate table not loaded yet. Owner to obtain the current rate sheet from Destination.",
+      "notes": "Rates not loaded — API access requested 29.12.2026. Until then the insurer's site quotes the price.",
       "status": "placeholder"
     },
     {
@@ -46,12 +46,17 @@
       "insurerFull": "Group Medical Services",
       "name": "Immigrants & Visitors to Canada",
       "productKind": "visitors-canada",
-      "rateFile": null,
+      "rateFile": "rates/gms-visitors-canada.json",
       "agentLink": "https://online.gms.ca/cims/web/travel/broker.aspx?p=vtc&agentid=326259",
       "buyLabel": "Buy at GMS",
-      "includes": [],
-      "notes": "Rate table not loaded yet. Owner to obtain the current Visitors to Canada rate sheet from GMS.",
-      "status": "placeholder"
+      "includes": [
+        "Emergency medical costs up to the chosen amount: $25,000 to $150,000",
+        "No medical questions under 55; pre-existing conditions covered if stable for 180 days",
+        "Side trips outside Canada up to 30 days; automatic 48-hour extension for a delay",
+        "Super Visa: $100,000 or $150,000 for one year"
+      ],
+      "notes": "Rates from the GMS Visitors to Canada brochure effective 15 Apr 2025. Deductible per claim. Premium may be subject to tax. Not offered in Quebec, New Brunswick and Nunavut.",
+      "status": "live"
     },
     {
       "id": "dest-visitors",
@@ -63,7 +68,7 @@
       "agentLink": "https://www.desttravel.com/?id=b29f1893-7c82-452a-a89f-6521037edaa4#/insuranceproducts/visitortocanadainsurance/quote/planprofile",
       "buyLabel": "Get a quote at Destination",
       "includes": [],
-      "notes": "Rate table not loaded yet. Owner to obtain the current Visitor to Canada rate sheet from Destination.",
+      "notes": "Rates not loaded — API access requested 29.12.2026. Until then the insurer's site quotes the price.",
       "status": "placeholder"
     }
   ]

@@ -82,6 +82,16 @@ Ukrainian, not a transliteration of the Russian.
 | commission | комиссия | комісія |
 | complaints | жалобы | скарги |
 | not an offer of insurance | не является предложением страхования | не є пропозицією страхування |
+| amount of insurance / coverage amount | сумма покрытия | сума покриття |
+| coverage start / coverage end | начало страховки / окончание страховки | початок страховки / завершення страховки |
+| daily rate | дневной тариф | денний тариф |
+| deductible per claim | франшиза на каждый страховой случай | франшиза на кожен страховий випадок |
+| side trip (outside Canada) | поездка за пределы Канады (в рамках плана для гостей) | поїздка за межі Канади (у межах плану для гостей) |
+| automatic coverage extension | автоматическое продление страховки | автоматичне продовження страховки |
+| medical questions | медицинские вопросы | медичні запитання |
+| stable (pre-existing condition) | стабильное (заболевание) | стабільне (захворювання) |
+| waiting period | период ожидания | період очікування |
+| contact us / ask us (price not online) | спросите нас | запитайте нас |
 
 ## Navigation and buttons
 
@@ -98,5 +108,9 @@ Ukrainian, not a transliteration of the Russian.
 | Buy at GMS | Купить на сайте GMS | Купити на сайті GMS |
 | Before you buy | Перед покупкой | Перед покупкою |
 | Which plan fits? | Какой план подходит? | Який план підходить? |
+| Travel outside Canada (product tab) | Поездки за границу | Поїздки за кордон |
+| Visitors to Canada and Super Visa (product tab) | Гости Канады и Super Visa | Гості Канади та Super Visa |
+| Super Visa (1 year) (checkbox) | Super Visa (1 год) | Super Visa (1 рік) |
+| Compare visitor prices on one page | Сравнить цены для гостей на одной странице | Порівняти ціни для гостей на одній сторінці |
 | Skip to content | Перейти к содержимому | Перейти до вмісту |
 | Language (switcher label) | Язык | Мова |

@@ -6,7 +6,9 @@
    Serves the repo over http (python3 -m http.server) because the quotes page uses ES modules + fetch.
    For every page: h1, nav, footer present; no console errors, page errors or failed requests.
    Home page: the "Which plan fits?" helper answers in the page language.
-   Quotes page: fills date of birth and trip dates, expects a price and labels in the page language. */
+   Quotes page: fills date of birth and trip dates, expects a price and labels in the page language;
+   then the Visitors to Canada tab: Super Visa for a 1960-01-01 visitor must price 365 x 6.59 = 2,405.35,
+   90 days at $50,000/$500 for a 40-year-old 234.00, age 80 no price, and #visitors deep link opens the tab. */
 import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -71,6 +73,9 @@ async function checkPage(browser, lang, rel) {
     if (lang !== "en" && !(CYR.test(btn))) fail(`${tag}: helper button not in ${lang}: ${btn}`);
     const links = await res.$$eval("li a", as => as.length);
     if (links !== 2) fail(`${tag}: helper should list 2 plans, got ${links}`);
+    const cmp = await res.$eval("a.btn--line", a => a.getAttribute("href") + "|" + a.textContent).catch(() => "");
+    if (!cmp.startsWith("quotes/index.html#visitors|")) fail(`${tag}: helper visitors result should deep-link to quotes/index.html#visitors, got "${cmp}"`);
+    if (lang !== "en" && !CYR.test(cmp)) fail(`${tag}: compare link label not in ${lang}: "${cmp}"`);
     await page.check('input[name="who"][value="student"]');
     const t2 = await res.$eval("b", b => b.textContent);
     if (!t2 || (lang !== "en" && !CYR.test(t2))) fail(`${tag}: helper student title "${t2}"`);
@@ -109,8 +114,65 @@ async function checkPage(browser, lang, rel) {
     const from = await page.$eval(".qcard .from", el => el.textContent).catch(() => "");
     const note = await page.$eval(".qcard .note", el => el.textContent).catch(() => "");
     if (!from) fail(`${tag}: "from" marker missing for age 65+`);
+    if (await page.$eval("#together", el => el.offsetParent !== null)) fail(`${tag}: "travelling together" fieldset should not be painted on a multi-trip plan`);
     if (lang !== "en" && !(CYR.test(from) && CYR.test(note))) fail(`${tag}: from/note not in ${lang}: "${from}" / "${note}"`);
     console.log(`  ${tag}: price ${amt.trim()} | ${per.trim()} | ${sum.trim().slice(0, 80)}`);
+
+    // Visitors to Canada tab: DOB 1960-01-01, Super Visa (365 days, $100,000, $0) -> 365 x 6.59 = 2,405.35 (age 67 band 65-69)
+    await page.click("#tab-visitors");
+    await page.waitForTimeout(100);
+    const sel = await page.getAttribute("#tab-visitors", "aria-selected");
+    if (sel !== "true") fail(`${tag}: visitors tab not selected after click`);
+    if (await page.$eval("#quoteForm", f => !f.hidden)) fail(`${tag}: travel form still visible on the visitors tab`);
+    if (await page.$eval("#visitorsForm", f => f.hidden)) fail(`${tag}: visitors form hidden on the visitors tab`);
+    if (!/#visitors$/.test(page.url())) fail(`${tag}: hash not updated to #visitors (${page.url()})`);
+    await page.fill("#vBirthDate", "1960-01-01");
+    await page.check("#superVisa");
+    await page.waitForTimeout(150);
+    const vAmt = await page.$eval("#q-gms-visitors .amt", el => el.textContent).catch(() => "");
+    const digits = vAmt.replace(/\D/g, "");
+    if (digits !== "240535") fail(`${tag}: visitors Super Visa price expected 2,405.35, got "${vAmt}"`);
+    const vPer = await page.$eval("#q-gms-visitors .per", el => el.textContent).catch(() => "");
+    const vFine = await page.$eval("#q-gms-visitors .fine", el => el.textContent).catch(() => "");
+    const vSum = await page.$eval("#vsummary", el => el.textContent).catch(() => "");
+    const vAuto = await page.$eval("#vEndAuto", el => el.hidden ? "" : el.textContent).catch(() => "");
+    const vIncl = await page.$$eval("#q-gms-visitors .incl li", els => els.map(e => e.textContent));
+    const vMuted = await page.$eval("#q-dest-visitors .status", el => el.textContent).catch(() => "");
+    const vBuy = await page.$eval("#q-gms-visitors .go .btn", el => el.getAttribute("href")).catch(() => "");
+    if (!/365/.test(vPer)) fail(`${tag}: visitors per-day line should mention 365 days: "${vPer}"`);
+    if (!/Super Visa/.test(vFine) || !/67/.test(vFine)) fail(`${tag}: visitors fine line should show age 67 and Super Visa: "${vFine}"`);
+    if (!vAuto) fail(`${tag}: automatic end-date hint missing in Super Visa mode`);
+    if (vIncl.length < 3) fail(`${tag}: visitors card should list 3-4 inclusions, got ${vIncl.length}`);
+    if (vBuy !== "https://online.gms.ca/cims/web/travel/broker.aspx?p=vtc&agentid=326259") fail(`${tag}: visitors buy link is "${vBuy}"`);
+    for (const [name, txt] of [["v per", vPer], ["v fine", vFine], ["v summary", vSum], ["v auto end", vAuto], ["v include", vIncl.join(" ")], ["v muted", vMuted]]) {
+      if (lang !== "en" && !CYR.test(txt)) fail(`${tag}: ${name} not in ${lang}: "${txt}"`);
+      if (lang === "en" && CYR.test(txt)) fail(`${tag}: ${name} unexpectedly Cyrillic: "${txt}"`);
+    }
+    if (await page.$eval("#vEndField", el => !el.hidden || el.offsetParent !== null)) fail(`${tag}: end-date field should be hidden (and not painted) in Super Visa mode`);
+    // Super Visa off, 90 days, $50,000 / $500, age 40 -> 90 x 2.60 = 234.00
+    await page.uncheck("#superVisa");
+    await page.fill("#vBirthDate", "1986-05-10");
+    await page.fill("#vStart", d(20));
+    await page.fill("#vEnd", d(109));
+    await page.selectOption("#vAmount", "50000");
+    await page.selectOption("#vDeductible", "500");
+    await page.waitForTimeout(150);
+    const v2 = await page.$eval("#q-gms-visitors .amt", el => el.textContent).catch(() => "");
+    if (v2.replace(/\D/g, "") !== "23400") fail(`${tag}: visitors 90 days $50,000/$500 expected 234.00, got "${v2}"`);
+    // age 80: no price, warning, "ask us" button
+    await page.fill("#vBirthDate", "1940-01-01");
+    await page.waitForTimeout(150);
+    const v80 = await page.$eval("#q-gms-visitors .warn", el => el.textContent).catch(() => "");
+    const v80amt = await page.$("#q-gms-visitors .amt");
+    if (v80amt || !v80) fail(`${tag}: age 80 should show a warning and no price`);
+    else if (lang !== "en" && !CYR.test(v80)) fail(`${tag}: age-80 warning not in ${lang}: "${v80}"`);
+    // deep link: a fresh load with #visitors opens the visitors tab
+    const p2 = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await p2.goto(url + "#visitors", { waitUntil: "networkidle" });
+    const deep = await p2.getAttribute("#tab-visitors", "aria-selected");
+    if (deep !== "true") fail(`${tag}: #visitors deep link did not open the visitors tab`);
+    await p2.close();
+    console.log(`  ${tag}: visitors Super Visa ${vAmt.trim()} | ${vPer.trim()} | ${vSum.trim().slice(0, 80)}`);
   }
 
   // text overflow in buttons / pills: any .btn or .tag whose scrollWidth exceeds clientWidth
@@ -122,14 +184,22 @@ async function checkPage(browser, lang, rel) {
   return errors.length === 0;
 }
 
-async function shot(browser, urlRel, file, width, height) {
+async function shot(browser, urlRel, file, width, height, prep) {
   const page = await browser.newPage({ viewport: { width, height } });
   await page.goto(BASE + urlRel, { waitUntil: "networkidle" });
+  if (prep) await prep(page);
   await page.waitForTimeout(400);
   await page.screenshot({ path: file, fullPage: false });
   await page.close();
   console.log("  screenshot " + file);
 }
+/* visitors tab in Super Visa mode, scrolled to the calculator */
+const visitorsPrep = async (page) => {
+  await page.fill("#vBirthDate", "1960-01-01");
+  await page.check("#superVisa");
+  await page.waitForTimeout(150);
+  await page.evaluate(() => document.getElementById("compare").scrollIntoView());
+};
 
 const srv = await startServer();
 let browser;
@@ -146,6 +216,11 @@ try {
       await shot(browser, "ru/index.html", S("ru_index"), 1280, 1400);
       await shot(browser, "ru/quotes/index.html", S("ru_quotes"), 1280, 1400);
       await shot(browser, "ru/index.html", S("ru_index_phone"), 390, 1200);
+      await shot(browser, "ru/quotes/index.html#visitors", path.join(shotsDir, `quotes_visitors_ru_${date}.png`), 1280, 1100, visitorsPrep);
+    }
+    if (langs.includes("en")) {
+      await shot(browser, "quotes/index.html#visitors", path.join(shotsDir, `quotes_visitors_en_${date}.png`), 1280, 1100, visitorsPrep);
+      await shot(browser, "quotes/index.html#visitors", path.join(shotsDir, `quotes_visitors_en_phone_${date}.png`), 390, 1300, visitorsPrep);
     }
     if (langs.includes("uk")) {
       await shot(browser, "uk/index.html", S("uk_index"), 1280, 1400);

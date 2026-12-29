@@ -1,5 +1,7 @@
-/* Investsure quote engine, v1. Pure functions, no DOM, no network.
+/* Investsure quote engine, v2. Pure functions, no DOM, no network.
    Works in the browser (type="module") and in Node (node --test).
+   Products: quoteTravelOutside (GMS TravelStar) and quoteVisitorsCanada (GMS Immigrants &
+   Visitors to Canada, Super Visa mode). compare() picks the engine from insurers.json.
 
    Conventions
    - Days are counted inclusive of both dates: a trip from 1 March to 10 March is 10 days.
@@ -22,7 +24,7 @@ const DAY = 86400000;
    (see i18n/ru.js, i18n/uk.js); anything missing falls back to these. */
 export const MESSAGES = {
   locale: "en-CA",
-  labels: { birthDate: "date of birth", tripStart: "trip start date", tripEnd: "trip end date" },
+  labels: { birthDate: "date of birth", tripStart: "trip start date", tripEnd: "trip end date", coverageStart: "coverage start date", coverageEnd: "coverage end date" },
   enterAsDate: label => `Please enter the ${label} as a date.`,
   notRealDate: label => `The ${label} is not a real calendar date.`,
   ageRange: "Please enter an age between 0 and 120.",
@@ -54,7 +56,21 @@ export const MESSAGES = {
   childrenFree: (free, underAge) => `${free} ${free === 1 ? "child" : "children"} under ${underAge} travel free on this single-trip plan.`,
   extraChildren: extra => `${extra} more ${extra === 1 ? "child is" : "children are"} charged at the Under 18 rate.`,
   childrenOnlyWithAdult: "Children travel free only with an adult's single-trip plan.",
-  unknownProduct: p => `Unknown product "${p}".`
+  unknownProduct: p => `Unknown product "${p}".`,
+
+  /* Visitors to Canada */
+  notVisitorsTable: "This rate table is not a visitors-to-Canada table.",
+  dobAfterCoverageStart: "The date of birth is after the coverage start date. Please check it.",
+  enterCoverageDates: "Please enter the coverage start and end dates.",
+  coverageEndBeforeStart: "The coverage end date is before the coverage start date.",
+  maxPolicyDays: (max, days) => `A visitor plan covers at most ${max} days. Your dates give ${days} days.`,
+  amountOneOf: list => `The amount of insurance must be one of: ${list}.`,
+  coverageStartInPast: "The coverage start date is in the past. Coverage starts no earlier than the day you buy it.",
+  notQuotableAge: (maxAge, age) => `The published table ends at age ${maxAge}; at ${age} there is no online price. Please contact us.`,
+  superVisaDays: days => `Super Visa: coverage for ${days} days (one year), as the application requires.`,
+  superVisaAmountBumped: min => `Super Visa requires at least ${min} of coverage; the amount was raised to ${min}.`,
+  medicalQuestionsFromAge: fromAge => `From age ${fromAge} the insurer asks medical questions on its site; under ${fromAge} there are none.`,
+  dailyRateLine: "Daily rate multiplied by the number of days; both the first and the last day count."
 };
 
 function messages(options) {
@@ -107,7 +123,7 @@ export function findDurationBand(bands, days) {
   return bands.find(b => days >= b.minDays && days <= b.maxDays) || null;
 }
 
-function resolveAge(input, refT, M) {
+function resolveAge(input, refT, M, dobAfterMessage) {
   if (input.age !== undefined && input.age !== null && input.age !== "") {
     const a = Number(input.age);
     if (!Number.isInteger(a) || a < 0 || a > 120) throw new QuoteError(M.ageRange, "age");
@@ -115,7 +131,7 @@ function resolveAge(input, refT, M) {
   }
   if (input.birthDate) {
     const b = parseDate(input.birthDate, M.labels.birthDate, M, "birthDate");
-    if (b > refT) throw new QuoteError(M.dobAfterStart, "birthDate");
+    if (b > refT) throw new QuoteError(dobAfterMessage || M.dobAfterStart, "birthDate");
     const a = ageOn(b, refT);
     if (a > 120) throw new QuoteError(M.dobAbove120, "birthDate");
     return a;
@@ -123,8 +139,8 @@ function resolveAge(input, refT, M) {
   throw new QuoteError(M.enterDob, "birthDate");
 }
 
-function resolveDeductible(input, allowed, M) {
-  const d = input.deductible === undefined || input.deductible === null || input.deductible === "" ? 250 : Number(input.deductible);
+function resolveDeductible(input, allowed, M, fallback) {
+  const d = input.deductible === undefined || input.deductible === null || input.deductible === "" ? (fallback === undefined ? 250 : fallback) : Number(input.deductible);
   if (!Object.prototype.hasOwnProperty.call(allowed, String(d))) {
     throw new QuoteError(M.deductibleOneOf(Object.keys(allowed).map(k => "$" + Number(k).toLocaleString(M.locale)).join(", ")), "deductible");
   }
@@ -269,10 +285,97 @@ export function quoteTravelOutside(table, input, options) {
 }
 
 /* -------------------------------------------------------------------------- */
+/*  Visitors to Canada (and Super Visa): emergency medical, per-person        */
+/* -------------------------------------------------------------------------- */
+
+/* input: { age | birthDate, coverageStart, coverageEnd | days, amount, deductible, superVisa }
+   premium = daily rate (age band x amount x deductible) x days, days inclusive of both dates.
+   superVisa: days forced to table.superVisa.days (365) and amount raised to the minimum
+   (100,000) when a smaller one was chosen (note added). Age 80+ is not quotable online:
+   available:false with a warning, not an error. */
+export function quoteVisitorsCanada(table, input, options) {
+  const M = messages(options);
+  if (!table || table.productKind !== "visitors-canada") throw new QuoteError(M.notVisitorsTable);
+  input = input || {};
+  const now = todayUTC(options && options.now);
+  const notes = [], warnings = [], applied = [];
+  const superVisa = !!input.superVisa;
+  const sv = table.superVisa || { days: 365, minAmount: 100000 };
+  const locale = M.locale || "en-CA";
+  const fmt = n => "$" + Number(n).toLocaleString(locale);
+
+  // Dates and days
+  let startT = null, endT = null, days = null;
+  if (input.coverageStart) startT = parseDate(input.coverageStart, M.labels.coverageStart, M, "coverageStart");
+  if (superVisa) {
+    days = sv.days;
+    if (startT !== null) endT = startT + (days - 1) * DAY;
+  } else {
+    if (input.coverageEnd) endT = parseDate(input.coverageEnd, M.labels.coverageEnd, M, "coverageEnd");
+    if (startT !== null && endT !== null) {
+      if (endT < startT) throw new QuoteError(M.coverageEndBeforeStart, "coverageEnd");
+      days = daysInclusive(startT, endT);
+    } else if (input.days !== undefined && input.days !== null && input.days !== "") {
+      days = Number(input.days);
+      if (!Number.isInteger(days) || days < 1) throw new QuoteError(M.daysWhole, "days");
+    }
+    if (days === null) throw new QuoteError(M.enterCoverageDates, "coverageStart");
+  }
+  if (days > table.maxDays) throw new QuoteError(M.maxPolicyDays(table.maxDays, days), "coverageEnd");
+
+  // Age on the coverage start date (or today)
+  const refT = startT !== null ? startT : now;
+  const age = resolveAge(input, refT, M, M.dobAfterCoverageStart);
+  if (startT !== null && startT < now) warnings.push(M.coverageStartInPast);
+
+  // Amount and deductible
+  let amount = input.amount === undefined || input.amount === null || input.amount === "" ? table.defaultAmount : Number(input.amount);
+  if (!table.amounts.includes(amount)) {
+    throw new QuoteError(M.amountOneOf(table.amounts.map(fmt).join(", ")), "amount");
+  }
+  if (superVisa) {
+    notes.push(M.superVisaDays(sv.days));
+    if (amount < sv.minAmount) { amount = sv.minAmount; notes.push(M.superVisaAmountBumped(fmt(sv.minAmount))); }
+  }
+  const allowedDed = {};
+  table.deductibles.forEach(d => { allowedDed[String(d)] = true; });
+  const deductible = resolveDeductible(input, allowedDed, M, table.defaultDeductible);
+
+  const base = {
+    insurerId: table.id, insurer: table.insurer, product: table.product,
+    currency: table.currency, effectiveDate: table.effectiveDate,
+    age, ageBand: null, amount, deductible, superVisa, days,
+    coverageStart: startT !== null ? isoUTC(startT) : null,
+    coverageEnd: endT !== null ? isoUTC(endT) : null,
+    premium: null, perDay: null, dailyRate: null, available: true,
+    appliedMultipliers: applied, notes, warnings,
+    agentLink: table.agentLink
+  };
+
+  const band = findAgeBand(table, age);
+  if (!band) {
+    warnings.push(M.notQuotableAge(table.maxQuotableAge, age));
+    return Object.assign(base, { available: false });
+  }
+  base.ageBand = band.label;
+  if (table.medicalQuestionsFromAge && age >= table.medicalQuestionsFromAge) notes.push(M.medicalQuestionsFromAge(table.medicalQuestionsFromAge));
+
+  const daily = table.dailyRates[band.id] && table.dailyRates[band.id][String(amount)] && table.dailyRates[band.id][String(amount)][String(deductible)];
+  if (daily === undefined || daily === null) throw new QuoteError(M.noAgeBand, "age");
+  applied.push({ name: "daily rate", value: daily, detail: `${band.label}, ${fmt(amount)}, ${fmt(deductible)} deductible` });
+  applied.push({ name: "days", value: days, detail: "both dates counted" });
+  const premium = roundMoney(daily * days);
+  notes.push(M.dailyRateLine);
+  return Object.assign(base, { premium, perDay: daily, dailyRate: daily, available: true });
+}
+
+function isoUTC(t) { return new Date(t).toISOString().slice(0, 10); }
+
+/* -------------------------------------------------------------------------- */
 /*  Generic compare across the registry                                       */
 /* -------------------------------------------------------------------------- */
 
-const ENGINES = { quoteTravelOutside };
+const ENGINES = { quoteTravelOutside, quoteVisitorsCanada };
 
 /* registry = insurers.json; tables = { [insurerId]: rateTable } already loaded by the caller
    (the engine does no I/O). Returns entries sorted: priced quotes by premium, then

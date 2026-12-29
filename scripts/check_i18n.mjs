@@ -66,7 +66,8 @@ function analyse(lang, page) {
   if (!exists(file)) { fail(`${file}: missing`); return null; }
   const html = read(file);
   const dir = path.posix.dirname(file);
-  const tags = allTags(html);
+  /* tags are taken from the markup only: HTML built inside <script> (e.g. href="' + esc(link) + '") is JS, not a link */
+  const tags = allTags(html.replace(/<script\b[\s\S]*?<\/script>/gi, ""));
   const ids = new Set(tags.map(t => t.attrs.id).filter(Boolean));
   const anchors = new Set(), external = [], images = [], relLinks = [];
   for (const t of tags) {

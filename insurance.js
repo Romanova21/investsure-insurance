@@ -24,11 +24,12 @@
   if(!T){ console.error("insurance.js: window.I18N.helper is missing; include i18n/<lang>.js before insurance.js"); return; }
 
   /* which group and cards each answer points at; titles and texts live in I18N.helper.results */
+  /* compare: deep link to the price comparison tab (quotes/index.html#visitors / #travel); label key in I18N.helper */
   var MAP = {
-    "visitors-yes": { group:"visitors", cards:["gms-visitors","dest-visitors"] },
-    "visitors-no":  { group:"visitors", cards:["gms-visitors","dest-visitors"] },
-    "travel-one":   { group:"travel-outside", cards:["gms-travelstar","dest-leisure"] },
-    "travel-many":  { group:"travel-outside", cards:["gms-travelstar","dest-leisure"] },
+    "visitors-yes": { group:"visitors", cards:["gms-visitors","dest-visitors"], compare:"quotes/index.html#visitors", compareLabel:"compareVisitors" },
+    "visitors-no":  { group:"visitors", cards:["gms-visitors","dest-visitors"], compare:"quotes/index.html#visitors", compareLabel:"compareVisitors" },
+    "travel-one":   { group:"travel-outside", cards:["gms-travelstar","dest-leisure"], compare:"quotes/index.html#travel", compareLabel:"compareTravel" },
+    "travel-many":  { group:"travel-outside", cards:["gms-travelstar","dest-leisure"], compare:"quotes/index.html#travel", compareLabel:"compareTravel" },
     "student":      { group:"students-expats", cards:["dest-student"] },
     "expat":        { group:"students-expats", cards:["dest-expat"] }
   };
@@ -62,8 +63,10 @@
       var tag = card.querySelector(".tag"), h = card.querySelector("h3");
       items.push('<li><a href="#' + id + '">' + escapeHtml(tag ? tag.textContent : "") + " · " + escapeHtml(h ? h.textContent : id) + "</a></li>");
     });
+    var compareLink = r.compare && T[r.compareLabel]
+      ? ' <a class="btn btn--line" href="' + r.compare + '">' + escapeHtml(T[r.compareLabel]) + "</a>" : "";
     out.innerHTML = "<b>" + escapeHtml(t.title) + "</b><p>" + escapeHtml(t.text) + "</p><ul>" + items.join("") + "</ul>" +
-      '<a class="btn" href="#' + r.group + '">' + escapeHtml(items.length > 1 ? T.showThese : T.showThis) + "</a>";
+      '<a class="btn" href="#' + r.group + '">' + escapeHtml(items.length > 1 ? T.showThese : T.showThis) + "</a>" + compareLink;
     out.hidden = false;
   }
   form.addEventListener("change", update);

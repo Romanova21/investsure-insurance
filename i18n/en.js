@@ -8,6 +8,9 @@ window.I18N = {
   helper: {
     showThese: "Show these plans",
     showThis: "Show this plan",
+    /* deep links into the compare page; keys match insurance.js MAP[...].compare */
+    compareVisitors: "Compare visitor prices on one page",
+    compareTravel: "Compare travel prices on one page",
     results: {
       "visitors-yes": { title: "Super Visa",
         text: "The application needs medical coverage of at least $100,000, valid for one year from the day they arrive, from a Canadian insurer or a foreign insurer approved by the Minister. Both plans below are sold by Canadian insurers." },
@@ -45,6 +48,12 @@ window.I18N = {
     rateTableLine: (date) => "Rate table effective " + date + ". The insurer's site confirms the price.",
     summarySingle: (age, start, end, days, ded) => "Age " + age + " on departure · " + start + " to " + end + " · " + days + " days, both dates counted · " + ded + " deductible",
     summaryMulti: (age, perTrip, ded) => "Age " + age + " · annual plan, " + perTrip + " days per trip · " + ded + " deductible",
+    /* Visitors to Canada tab */
+    fineLineVisitors: (age, band, amount, ded, superVisa) => "Age " + age + " (" + band + ") · " + amount + " coverage · " + ded + " deductible" + (superVisa ? " · Super Visa" : ""),
+    summaryVisitors: (age, start, end, days, amount, ded, superVisa) => (superVisa ? "Super Visa · " : "") + "Age " + age + " on the start date · " + start + " to " + end + " · " + days + " days, both dates counted · " + amount + " · " + ded + " deductible",
+    coverageEndAuto: (end) => "Ends " + end + " (365 days)",
+    contactUs: "Ask us",
+    contactHref: "../about.html#contact",
     /* a note from the engine that matches this pattern is replaced by classNote when the price is "from" */
     questionnairePattern: "questionnaire",
     /* age-band labels from the rate table ("Under 18", "80+"); English shows them as they are */

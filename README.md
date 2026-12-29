@@ -18,8 +18,8 @@ lines read as two products of the same company.
 | `advice/index.html` | List of the four advice pages |
 | `advice/life.html`, `advice/illness.html`, `advice/travel.html`, `advice/visitors.html` | Advice pages, one topic each |
 | `about.html` | Who we are, how it works, licence and complaints, contact (`#contact`) |
-| `quotes/index.html` | Compare prices: one form, a price card per insurer, worked out in the browser |
-| `quotes/engine.js` | The quote engine: pure functions, no DOM, no network (`quoteTravelOutside`, `compare`) |
+| `quotes/index.html` | Compare prices: two product tabs (travel outside Canada; visitors to Canada and Super Visa), a price card per insurer, worked out in the browser |
+| `quotes/engine.js` | The quote engine: pure functions, no DOM, no network (`quoteTravelOutside`, `quoteVisitorsCanada`, `compare`) |
 | `quotes/insurers.json` | Registry of insurer products: which are live, which rate file, which agent link |
 | `quotes/rates/*.json` | One rate table per insurer product, transcribed from the insurer's published rate sheet |
 | `quotes/engine.test.mjs` | Hand-computed test cases; run `node --test quotes/engine.test.mjs` |
@@ -100,27 +100,75 @@ remove the `<mark>` tags.
 
 ## Compare prices (`quotes/`)
 
-The page `quotes/index.html` asks for date of birth, trip dates, deductible,
-tobacco use and single or multi-trip, then shows one card per insurer with the
-price worked out from that insurer's published rate table. Everything runs in
-the browser; the only requests are for the site's own JSON files, so the page
-must be opened over http (GitHub Pages or a local server), not as a file.
+The page `quotes/index.html` has two products, switched with two large tabs at
+the top of the form (deep links `#travel` and `#visitors`; the home-page helper
+links to `quotes/index.html#visitors` for visitor answers):
+
+- **Travel outside Canada**: date of birth, trip dates, deductible, tobacco use
+  and single or multi-trip.
+- **Visitors to Canada and Super Visa**: the visitor's date of birth, coverage
+  start and end (or the "Super Visa (1 year)" checkbox, which sets 365 days and
+  at least $100,000), amount of insurance ($25,000 / $50,000 / $100,000 /
+  $150,000, default $100,000) and deductible per claim ($0 / $100 / $500 /
+  $1,000, default $0).
+
+Each shows one card per insurer with the price worked out from that insurer's
+published rate table. Everything runs in the browser; the only requests are for
+the site's own JSON files, so the page must be opened over http (GitHub Pages
+or a local server), not as a file.
 
 Conventions, stated once in `quotes/engine.js`:
 
 - days are inclusive of both dates (1 March to 10 March = 10 days);
-- age is the age on the trip start date;
-- multipliers apply as base rate × deductible × smoker × companion, then one
-  rounding to cents;
+- age is the age on the trip (or coverage) start date;
+- travel: multipliers apply as base rate × deductible × smoker × companion,
+  then one rounding to cents; visitors: price = daily rate × days, no other
+  multipliers;
 - validation problems throw `QuoteError` with a plain-English message; "not
-  available" (multi-trip at 80+, trips longer than the published table) is a
-  result with `available: false`, not an error.
+  available" (multi-trip at 80+, trips longer than the published table,
+  visitors aged 80+) is a result with `available: false` and a warning, not an
+  error.
 
-Today one insurer is live: GMS TravelStar Emergency Medical, from the brochure
-effective 22 August 2024 (`quotes/rates/gms-travelstar.json`). Its
-`verifiedBy` field says the table was transcribed from the brochure and the
-owner should confirm the current rates with GMS. Destination Travel Leisure and
-both Visitors to Canada plans are registered as placeholders without rates.
+Live today:
+
+- GMS TravelStar Emergency Medical, brochure effective 22 August 2024
+  (`quotes/rates/gms-travelstar.json`).
+- GMS Immigrants & Visitors to Canada, brochure "Rates Effective April 15,
+  2025" (`quotes/rates/gms-visitors-canada.json`): daily rate per person by
+  age band (Under 18 … 75-79) × amount × deductible, 128 cells, plus the
+  brochure's "Daily Rate × 365" column as `annualPrinted`. The test suite
+  checks every cell: daily × 365 equals the printed annual figure to the cent
+  (all 128 match). Two cells are non-monotonic as printed and kept as printed
+  (see `notes` in the file). Ages 80+ are not in the table: the card shows
+  "Ask us". The premium may be subject to tax; the page shows pre-tax figures.
+
+Each rate file's `verifiedBy` field says the table was transcribed from the
+brochure and the owner should confirm the current rates with the insurer.
+Destination Travel Leisure and Destination Visitor to Canada are registered as
+placeholders ("rates not loaded — API access requested 29.12.2026").
+
+### How the Destination API will plug in
+
+Destination has no published rate sheet; its prices will come from its API.
+The plan keeps the page's contract unchanged:
+
+1. **Same result shape.** A Destination adapter returns exactly what
+   `quoteTravelOutside` / `quoteVisitorsCanada` return (`premium`, `perDay`,
+   `days`, `age`, `ageBand`, `amount`, `deductible`, `available`, `notes`,
+   `warnings`, `effectiveDate`, `agentLink`), so `compare()` and the cards need
+   no changes. In `quotes/insurers.json` the entry gets `"engine": "api"` and a
+   `quoteUrl` instead of a `rateFile`.
+2. **No credentials in the repo or the browser.** The API key never appears in
+   this repository, in `insurers.json` or in page scripts. The browser calls a
+   small server gateway (for example a Cloudflare Worker or a function on the
+   mortgage site's host) with the same input object the engine takes; the
+   gateway holds the key, calls Destination, maps the response to the result
+   shape above and returns it. The gateway logs no personal data beyond what
+   the quote needs and accepts requests only from the site's origin.
+3. **Graceful fallback.** If the gateway is unreachable or returns an error,
+   the card falls back to the muted "Rates not loaded" state with the insurer's
+   quote link, exactly as today; the GMS price still shows. Tests for the
+   adapter use recorded responses, never live calls.
 
 ### How to add an insurer
 
@@ -151,8 +199,11 @@ both Visitors to Canada plans are registered as placeholders without rates.
    run `node --test quotes/engine.test.mjs`. Then open `quotes/index.html`
    over http and check that the new card appears with the expected number.
 
-A new product kind (for example `visitors-canada`) also needs an engine
-function in `quotes/engine.js` registered in `ENGINES`, and the product's
-`engine` name set in `products` in `quotes/insurers.json`. Visitor plans are
-usually priced per day by age band and sum insured rather than by trip-length
-band, so that engine will take `sumInsured` as an input.
+A new product kind (for example `student`) also needs an engine function in
+`quotes/engine.js` registered in `ENGINES`, the product's `engine` name set in
+`products` in `quotes/insurers.json`, a form and a tab on the three quotes
+pages, and its strings in `i18n/*.js`. For a visitor-style table (per day by
+age band × amount × deductible) copy `quotes/rates/gms-visitors-canada.json`
+and reuse `quoteVisitorsCanada`; it reads `ageBands`, `amounts`,
+`deductibles`, `dailyRates`, `maxDays`, `superVisa` and
+`medicalQuestionsFromAge` from the file.

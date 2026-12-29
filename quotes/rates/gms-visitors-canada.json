@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "id": "gms-visitors",
+  "insurer": "Group Medical Services (GMS)",
+  "product": "Immigrants & Visitors to Canada",
+  "productKind": "visitors-canada",
+  "sourceDocument": "GMS Visitors to Canada Insurance brochure, 'How much does Visitors to Canada insurance cost? Rates Effective April 15, 2025', page 3; file GMS_Immigrants_and_Visitors_Brochure.pdf, public URL https://gms.ca/sites/default/files/2024-08/GMS_Immigrants_and_Visitors_Brochure.pdf. Benefit limits from 'Immigrants and Visitors to Canada Insurance, Plan Overview (Effective May 15, 2024)', file VTC_Plan_Overview_Benefits_Table.pdf.",
+  "effectiveDate": "2025-04-15",
+  "currency": "CAD",
+  "agentLink": "https://online.gms.ca/cims/web/travel/broker.aspx?p=vtc&agentid=326259",
+  "verifiedBy": "transcribed from the brochure in two passes (text layer and page image) on 2026-12-29; every daily rate x 365 matches the printed annual column to the cent; owner to confirm current rates with GMS",
+  "transcribedOn": "2026-12-29",
+  "ratingMethod": "per-person-per-day",
+
+  "ageBands": [
+    { "id": "under18", "label": "Under 18", "minAge": 0,  "maxAge": 17 },
+    { "id": "18-34",   "label": "18-34",    "minAge": 18, "maxAge": 34 },
+    { "id": "35-54",   "label": "35-54",    "minAge": 35, "maxAge": 54 },
+    { "id": "55-59",   "label": "55-59",    "minAge": 55, "maxAge": 59 },
+    { "id": "60-64",   "label": "60-64",    "minAge": 60, "maxAge": 64 },
+    { "id": "65-69",   "label": "65-69",    "minAge": 65, "maxAge": 69 },
+    { "id": "70-74",   "label": "70-74",    "minAge": 70, "maxAge": 74 },
+    { "id": "75-79",   "label": "75-79",    "minAge": 75, "maxAge": 79 }
+  ],
+  "maxQuotableAge": 79,
+  "notQuotableNote": "The published table ends at age 79. For visitors aged 80 and over there is no online price; contact us.",
+
+  "amounts": [25000, 50000, 100000, 150000],
+  "defaultAmount": 100000,
+  "deductibles": [1000, 500, 100, 0],
+  "defaultDeductible": 0,
+  "deductibleNote": "Deductible is per claim.",
+
+  "maxDays": 365,
+  "minDays": 1,
+
+  "superVisa": {
+    "days": 365,
+    "minAmount": 100000,
+    "amounts": [100000, 150000],
+    "note": "Applying for a Super Visa? GMS offers insurance amounts of $100,000 or $150,000, which is one of the requirements of applying for a Super Visa. Plan Overview: Super Visa coverage options (365 days) $100,000 or $150,000."
+  },
+
+  "medicalQuestionsFromAge": 55,
+  "medicalQuestionsNote": "No medical questions: visitors under 55 years old can get a Visitors to Canada plan without having to answer medical questions.",
+
+  "dailyRates": {
+    "under18": {
+      "25000":  { "1000": 1.64, "500": 1.79, "100": 2.09, "0": 2.44 },
+      "50000":  { "1000": 1.84, "500": 1.96, "100": 2.35, "0": 2.49 },
+      "100000": { "1000": 2.39, "500": 2.49, "100": 3.01, "0": 3.25 },
+      "150000": { "1000": 2.96, "500": 3.15, "100": 3.33, "0": 3.70 }
+    },
+    "18-34": {
+      "25000":  { "1000": 1.77, "500": 1.96, "100": 2.36, "0": 2.63 },
+      "50000":  { "1000": 2.00, "500": 2.12, "100": 2.59, "0": 2.74 },
+      "100000": { "1000": 2.61, "500": 2.78, "100": 3.18, "0": 3.55 },
+      "150000": { "1000": 3.32, "500": 3.55, "100": 3.77, "0": 4.13 }
+    },
+    "35-54": {
+      "25000":  { "1000": 2.08, "500": 2.30, "100": 2.73, "0": 3.03 },
+      "50000":  { "1000": 2.45, "500": 2.60, "100": 2.82, "0": 3.09 },
+      "100000": { "1000": 3.34, "500": 3.26, "100": 4.02, "0": 4.37 },
+      "150000": { "1000": 3.76, "500": 4.00, "100": 4.92, "0": 5.49 }
+    },
+    "55-59": {
+      "25000":  { "1000": 2.10, "500": 2.29, "100": 2.94, "0": 3.09 },
+      "50000":  { "1000": 2.47, "500": 2.62, "100": 2.81, "0": 2.80 },
+      "100000": { "1000": 3.35, "500": 3.56, "100": 4.00, "0": 4.39 },
+      "150000": { "1000": 3.76, "500": 3.98, "100": 4.95, "0": 5.45 }
+    },
+    "60-64": {
+      "25000":  { "1000": 2.89, "500": 3.17, "100": 3.94, "0": 4.12 },
+      "50000":  { "1000": 3.22, "500": 3.42, "100": 3.79, "0": 4.01 },
+      "100000": { "1000": 3.73, "500": 4.00, "100": 4.52, "0": 4.93 },
+      "150000": { "1000": 4.40, "500": 4.68, "100": 5.72, "0": 6.39 }
+    },
+    "65-69": {
+      "25000":  { "1000": 3.59, "500": 3.80, "100": 4.61, "0": 5.15 },
+      "50000":  { "1000": 3.99, "500": 4.59, "100": 5.08, "0": 5.80 },
+      "100000": { "1000": 4.69, "500": 5.00, "100": 6.39, "0": 6.59 },
+      "150000": { "1000": 5.88, "500": 6.24, "100": 8.72, "0": 9.18 }
+    },
+    "70-74": {
+      "25000":  { "1000": 5.58,  "500": 6.12,  "100": 7.47,  "0": 9.06 },
+      "50000":  { "1000": 7.01,  "500": 7.74,  "100": 8.87,  "0": 9.89 },
+      "100000": { "1000": 8.06,  "500": 8.57,  "100": 10.96, "0": 11.77 },
+      "150000": { "1000": 10.62, "500": 11.28, "100": 12.76, "0": 14.37 }
+    },
+    "75-79": {
+      "25000":  { "1000": 6.73,  "500": 7.43,  "100": 9.52,  "0": 10.72 },
+      "50000":  { "1000": 9.22,  "500": 9.87,  "100": 11.02, "0": 12.28 },
+      "100000": { "1000": 11.08, "500": 12.06, "100": 13.89, "0": 15.16 },
+      "150000": { "1000": 13.19, "500": 13.99, "100": 16.52, "0": 18.43 }
+    }
+  },
+
+  "annualPrinted": {
+    "note": "The brochure's 'Daily Rate x 365 Days' column, transcribed as printed. Used only as a cross-check of the daily rates (engine.test.mjs); the engine prices from dailyRates.",
+    "under18": {
+      "25000":  { "1000": 598.60,  "500": 653.35,  "100": 762.85,  "0": 890.60 },
+      "50000":  { "1000": 671.60,  "500": 715.40,  "100": 857.75,  "0": 908.85 },
+      "100000": { "1000": 872.35,  "500": 908.85,  "100": 1098.65, "0": 1186.25 },
+      "150000": { "1000": 1080.40, "500": 1149.75, "100": 1215.45, "0": 1350.50 }
+    },
+    "18-34": {
+      "25000":  { "1000": 646.05,  "500": 715.40,  "100": 861.40,  "0": 959.95 },
+      "50000":  { "1000": 730.00,  "500": 773.80,  "100": 945.35,  "0": 1000.10 },
+      "100000": { "1000": 952.65,  "500": 1014.70, "100": 1160.70, "0": 1295.75 },
+      "150000": { "1000": 1211.80, "500": 1295.75, "100": 1376.05, "0": 1507.45 }
+    },
+    "35-54": {
+      "25000":  { "1000": 759.20,  "500": 839.50,  "100": 996.45,  "0": 1105.95 },
+      "50000":  { "1000": 894.25,  "500": 949.00,  "100": 1029.30, "0": 1127.85 },
+      "100000": { "1000": 1219.10, "500": 1189.90, "100": 1467.30, "0": 1595.05 },
+      "150000": { "1000": 1372.40, "500": 1460.00, "100": 1795.80, "0": 2003.85 }
+    },
+    "55-59": {
+      "25000":  { "1000": 766.50,  "500": 835.85,  "100": 1073.10, "0": 1127.85 },
+      "50000":  { "1000": 901.55,  "500": 956.30,  "100": 1025.65, "0": 1022.00 },
+      "100000": { "1000": 1222.75, "500": 1299.40, "100": 1460.00, "0": 1602.35 },
+      "150000": { "1000": 1372.40, "500": 1452.70, "100": 1806.75, "0": 1989.25 }
+    },
+    "60-64": {
+      "25000":  { "1000": 1054.85, "500": 1157.05, "100": 1438.10, "0": 1503.80 },
+      "50000":  { "1000": 1175.30, "500": 1248.30, "100": 1383.35, "0": 1463.65 },
+      "100000": { "1000": 1361.45, "500": 1460.00, "100": 1649.80, "0": 1799.45 },
+      "150000": { "1000": 1606.00, "500": 1708.20, "100": 2087.80, "0": 2332.35 }
+    },
+    "65-69": {
+      "25000":  { "1000": 1310.35, "500": 1387.00, "100": 1682.65, "0": 1879.75 },
+      "50000":  { "1000": 1456.35, "500": 1675.35, "100": 1854.20, "0": 2117.00 },
+      "100000": { "1000": 1711.85, "500": 1825.00, "100": 2332.35, "0": 2405.35 },
+      "150000": { "1000": 2146.20, "500": 2277.60, "100": 3182.80, "0": 3350.70 }
+    },
+    "70-74": {
+      "25000":  { "1000": 2036.70, "500": 2233.80, "100": 2726.55, "0": 3306.90 },
+      "50000":  { "1000": 2558.65, "500": 2825.10, "100": 3237.55, "0": 3609.85 },
+      "100000": { "1000": 2941.90, "500": 3128.05, "100": 4000.40, "0": 4296.05 },
+      "150000": { "1000": 3876.30, "500": 4117.20, "100": 4657.40, "0": 5245.05 }
+    },
+    "75-79": {
+      "25000":  { "1000": 2456.45, "500": 2711.95, "100": 3474.80, "0": 3912.80 },
+      "50000":  { "1000": 3365.30, "500": 3602.55, "100": 4022.30, "0": 4482.20 },
+      "100000": { "1000": 4044.20, "500": 4401.90, "100": 5069.85, "0": 5533.40 },
+      "150000": { "1000": 4814.35, "500": 5106.35, "100": 6029.80, "0": 6726.95 }
+    }
+  },
+
+  "benefits": [
+    { "name": "Hospitalization", "detail": "Included (up to semi-private room)" },
+    { "name": "Medical Services", "detail": "Included" },
+    { "name": "Diagnostic Services", "detail": "Included" },
+    { "name": "Out-patient Medical Treatment", "detail": "Included" },
+    { "name": "Prescription drugs", "detail": "Up to a 30-day prescription (refills are excluded)" },
+    { "name": "Road Ambulance", "detail": "Included" },
+    { "name": "Health Practitioners", "detail": "$500 per person" },
+    { "name": "Dental Pain", "detail": "$300" },
+    { "name": "Accidental Dental (blow to the mouth)", "detail": "$2,000" },
+    { "name": "Repatriation of Remains", "detail": "$10,000" },
+    { "name": "Cremation/Burial at the Place of Death", "detail": "$4,000" },
+    { "name": "Child Care", "detail": "$500 for dependants travelling with you if you are hospitalized" },
+    { "name": "Out-of-Pocket Expenses", "detail": "$150 per day to a maximum of $1,000 for your accompanying family member if you are in hospital on your return date" },
+    { "name": "Repatriation to Your Country of Origin by Air Ambulance or with a Medical Escort", "detail": "Included" },
+    { "name": "Repatriation to Your Country of Origin by Commercial Airline without a Medical Escort", "detail": "$5,000" },
+    { "name": "Side Trips", "detail": "Up to 30 days; refer to the policy for outside-of-Canada eligibility requirements" },
+    { "name": "24-Hour Travel Assistance Services", "detail": "Included" },
+    { "name": "Coverage for Pre-existing Conditions", "detail": "Yes, if the medical condition has been stable for 180 days (stability period 180 days)" },
+    { "name": "Maximum Policy Length", "detail": "365 days" }
+  ],
+
+  "coverageSummary": [
+    "Emergency medical costs up to the chosen amount: $25,000, $50,000, $100,000 or $150,000",
+    "No medical questions under 55; pre-existing conditions covered if stable for 180 days",
+    "Side trips outside Canada up to 30 days; automatic 48-hour extension for a layover or delay",
+    "Super Visa: $100,000 or $150,000 for 365 days"
+  ],
+
+  "notes": [
+    "Rates are per person per day in Canadian dollars; the price is the daily rate multiplied by the number of days of coverage, with no other multipliers.",
+    "Deductible is per claim: $1,000, $500, $100 or $0.",
+    "Premium charged may be subject to tax.",
+    "Ages 80 and over are not in the published table: no online price, contact us.",
+    "Super Visa requires at least $100,000 for one year (365 days); the insurer offers $100,000 or $150,000 for it.",
+    "No waiting period for accidents. For illness claims a waiting period applies unless the plan is bought before arriving in Canada or replaces an existing Canadian emergency medical plan with no gap in coverage.",
+    "Products not offered in Quebec, New Brunswick and Nunavut.",
+    "Transcription remarks: two cells are non-monotonic as printed and are transcribed as printed, both consistent with their printed annual figure: 35-54 / $100,000 has $1,000 deductible $3.34 above $500 deductible $3.26; 55-59 / $50,000 has $100 deductible $2.81 above $0 deductible $2.80."
+  ]
+}
