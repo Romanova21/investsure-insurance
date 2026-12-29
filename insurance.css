@@ -326,3 +326,10 @@ footer.site .legal b{color:var(--on-navy)}
 .licence-portrait figcaption{margin-top:10px;font-size:13px;line-height:1.4;color:var(--ink-3,#4a5a6a)}
 .licence-portrait figcaption b{display:block;font-size:14px;color:var(--navy,#0b2f57)}
 @media (max-width:720px){.licence-grid{grid-template-columns:1fr}.licence-portrait{max-width:220px}}
+
+/* group title on the wide banner; square art removed (owner 29.12) */
+.strip--titled{position:relative}
+.strip--titled h2{position:absolute;left:clamp(14px,2.6vw,32px);bottom:clamp(12px,2.2vw,26px);margin:0;max-width:min(78%,640px);background:rgba(11,47,87,.86);color:#fff;padding:10px 18px 11px;border-radius:12px;font-size:clamp(18px,2.3vw,27px);line-height:1.2;display:flex;align-items:center;gap:12px;backdrop-filter:blur(2px)}
+.strip--titled h2::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--green);flex:none}
+.group .group-body{grid-template-columns:1fr}
+@media (prefers-color-scheme: dark){.strip--titled h2{background:rgba(5,22,40,.9)}}
