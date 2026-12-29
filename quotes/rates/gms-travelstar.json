@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "gms-travelstar",
+  "insurer": "Group Medical Services (GMS)",
+  "product": "TravelStar Emergency Medical",
+  "productKind": "travel-outside",
+  "sourceDocument": "GMS TravelStar Travel Insurance brochure (22AUG24), page 'Emergency Medical Plan Rates'; file doc_1798536443166_GMS_TravelStar_Brochure.pdf, page 4",
+  "effectiveDate": "2024-08-22",
+  "currency": "CAD",
+  "agentLink": "https://online.gms.ca/cims/web/travel/applicant.aspx?agentid=326259",
+  "verifiedBy": "transcribed from brochure; owner to confirm current rates",
+  "transcribedOn": "2026-12-29",
+  "ratingMethod": "per-person-per-day",
+
+  "ageBands": [
+    { "id": "under18", "label": "Under 18", "minAge": 0,  "maxAge": 17 },
+    { "id": "18-34",   "label": "18-34",    "minAge": 18, "maxAge": 34 },
+    { "id": "35-54",   "label": "35-54",    "minAge": 35, "maxAge": 54 },
+    { "id": "55-59",   "label": "55-59",    "minAge": 55, "maxAge": 59 },
+    { "id": "60-64",   "label": "60-64",    "minAge": 60, "maxAge": 64 },
+    { "id": "65-69",   "label": "65-69",    "minAge": 65, "maxAge": 69 },
+    { "id": "70-74",   "label": "70-74",    "minAge": 70, "maxAge": 74 },
+    { "id": "75-79",   "label": "75-79",    "minAge": 75, "maxAge": 79 },
+    { "id": "80+",     "label": "80+",      "minAge": 80, "maxAge": null }
+  ],
+
+  "classes": ["Star", "Select+", "Select", "Standard+", "Standard"],
+  "defaultClass": "Star",
+  "questionnaireFromAge": 60,
+  "questionnaireNote": "Applicants over 60 must complete a medical questionnaire to determine if a Star, Select +, Select, Standard +, or Standard rate applies. Under 60 only the Star rate exists.",
+
+  "singleTrip": {
+    "baseDeductible": 250,
+    "maxDays": 365,
+    "durationBands": [
+      { "id": "0-30",    "minDays": 0,   "maxDays": 30 },
+      { "id": "31-60",   "minDays": 31,  "maxDays": 60 },
+      { "id": "61-80",   "minDays": 61,  "maxDays": 80 },
+      { "id": "81-100",  "minDays": 81,  "maxDays": 100 },
+      { "id": "101-120", "minDays": 101, "maxDays": 120 },
+      { "id": "121-140", "minDays": 121, "maxDays": 140 },
+      { "id": "141-160", "minDays": 141, "maxDays": 160 },
+      { "id": "161-183", "minDays": 161, "maxDays": 183 }
+    ],
+    "tableNote": "The published table stops at 183 days although a single trip may be up to 365 days; for 184-365 days there is no published rate and the insurer's site must quote.",
+    "perDayRates": {
+      "under18": {
+        "Star":      [2.34, 2.54, 2.96, 3.10, 3.44, 3.55, 3.72, 3.90]
+      },
+      "18-34": {
+        "Star":      [2.61, 2.86, 3.69, 3.84, 4.56, 4.69, 5.04, 5.23]
+      },
+      "35-54": {
+        "Star":      [2.89, 3.22, 3.71, 3.85, 4.56, 4.88, 5.23, 5.41]
+      },
+      "55-59": {
+        "Star":      [3.57, 4.22, 4.29, 4.41, 4.91, 6.08, 6.46, 6.63]
+      },
+      "60-64": {
+        "Star":      [3.92, 3.92, 4.06, 4.07, 4.48, 6.26, 7.00, 7.02],
+        "Select+":   [6.13, 5.83, 6.36, 6.47, 7.56, 9.54, 10.64, 11.20],
+        "Select":    [8.36, 8.38, 9.69, 11.15, 12.03, 13.85, 15.08, 15.64],
+        "Standard+": [10.21, 10.24, 12.44, 14.13, 15.18, 16.73, 18.30, 18.66],
+        "Standard":  [11.95, 11.97, 14.48, 14.68, 15.32, 18.60, 19.18, 19.23]
+      },
+      "65-69": {
+        "Star":      [5.87, 6.10, 6.51, 6.65, 6.95, 7.49, 8.00, 8.26],
+        "Select+":   [8.42, 9.11, 9.51, 9.63, 9.75, 11.15, 14.58, 18.10],
+        "Select":    [11.25, 12.50, 14.48, 14.50, 15.43, 16.68, 19.05, 20.91],
+        "Standard+": [14.37, 15.54, 18.88, 18.79, 20.01, 21.14, 23.06, 24.80],
+        "Standard":  [18.10, 18.77, 22.26, 19.63, 22.32, 24.61, 26.32, 27.62]
+      },
+      "70-74": {
+        "Star":      [8.52, 8.88, 8.99, 9.04, 9.79, 11.68, 13.54, 14.41],
+        "Select+":   [11.45, 11.84, 12.33, 12.45, 13.45, 16.61, 19.68, 22.39],
+        "Select":    [16.21, 17.77, 19.03, 19.97, 20.92, 23.28, 25.04, 27.18],
+        "Standard+": [18.95, 21.16, 23.78, 24.75, 25.89, 28.42, 29.63, 32.07],
+        "Standard":  [20.92, 22.91, 26.67, 26.89, 27.91, 32.47, 32.93, 32.99]
+      },
+      "75-79": {
+        "Star":      [15.61, 16.84, 16.82, 18.78, 20.79, 22.36, 21.91, 22.57],
+        "Select+":   [23.10, 26.18, 25.78, 28.50, 31.61, 33.12, 37.45, 43.23],
+        "Select":    [28.85, 32.73, 32.37, 35.92, 40.62, 43.60, 45.55, 51.61],
+        "Standard+": [34.55, 39.05, 38.87, 42.39, 47.96, 51.30, 52.64, 58.34],
+        "Standard":  [37.99, 42.45, 42.53, 45.51, 51.49, 56.39, 55.66, 58.78]
+      },
+      "80+": {
+        "Star":      [22.42, 23.38, 24.91, 25.98, 28.04, 31.63, 31.67, 34.49],
+        "Select+":   [34.41, 36.61, 40.10, 42.99, 46.38, 52.00, 56.94, 63.94],
+        "Select":    [42.92, 45.88, 50.54, 53.38, 57.58, 64.68, 69.44, 76.40],
+        "Standard+": [51.12, 54.89, 60.74, 63.17, 68.12, 76.13, 80.31, 86.30],
+        "Standard":  [58.34, 61.15, 65.51, 66.36, 74.07, 82.34, 87.99, 96.46]
+      }
+    },
+    "deductibleMultipliers": { "0": 1.1, "250": 1, "1000": 0.9, "5000": 0.8 }
+  },
+
+  "multiTrip": {
+    "baseDeductible": 0,
+    "tripLengths": [30, 15],
+    "annualRates": {
+      "under18": { "Star": { "30": 53, "15": 41 } },
+      "18-34":   { "Star": { "30": 108, "15": 76 } },
+      "35-54":   { "Star": { "30": 131, "15": 78 } },
+      "55-59":   { "Star": { "30": 144, "15": 103 } },
+      "60-64": {
+        "Star":      { "30": 243, "15": 157 },
+        "Select+":   { "30": 272, "15": 166 },
+        "Select":    { "30": 332, "15": 223 },
+        "Standard+": { "30": 382, "15": 270 },
+        "Standard":  { "30": 452, "15": 313 }
+      },
+      "65-69": {
+        "Star":      { "30": 455, "15": 266 },
+        "Select+":   { "30": 503, "15": 272 },
+        "Select":    { "30": 592, "15": 383 },
+        "Standard+": { "30": 709, "15": 457 },
+        "Standard":  { "30": 839, "15": 556 }
+      },
+      "70-74": {
+        "Star":      { "30": 695, "15": 449 },
+        "Select+":   { "30": 762, "15": 493 },
+        "Select":    { "30": 898, "15": 608 },
+        "Standard+": { "30": 1078, "15": 729 },
+        "Standard":  { "30": 1278, "15": 864 }
+      },
+      "75-79": {
+        "Star":      { "30": 886, "15": 598 },
+        "Select+":   { "30": 974, "15": 656 },
+        "Select":    { "30": 1148, "15": 771 },
+        "Standard+": { "30": 1378, "15": 926 },
+        "Standard":  { "30": 1634, "15": 1047 }
+      },
+      "80+": null
+    },
+    "deductibleMultipliers": { "0": 1, "250": 0.9, "1000": 0.8, "5000": 0.7 },
+    "notAvailableNote": "No multi-trip annual rate is published for age 80 and over."
+  },
+
+  "surcharges": {
+    "smoker": {
+      "multiplier": 1.15,
+      "minAge": 18,
+      "appliesTo": ["single-trip", "multi-trip"],
+      "note": "A 15% smoking surcharge applies to both Single-Trip and Multi-Trip Annual emergency medical rates if you are 18 years or older and have used tobacco products in the last two years."
+    }
+  },
+
+  "discounts": {
+    "companion": {
+      "percent": 5,
+      "appliesTo": ["single-trip"],
+      "note": "Travelling with another family member over the age of 16? Buy your insurance together and you'll each save 5% on single trip coverage."
+    },
+    "childrenFree": {
+      "maxChildren": 6,
+      "underAge": 16,
+      "appliesTo": ["single-trip"],
+      "note": "Add up to six kids (under the age of 16) for free when you buy a single-trip Emergency Medical plan."
+    },
+    "bundle": {
+      "percent": 10,
+      "appliesTo": ["trip-cancellation"],
+      "note": "Save 10% on Trip Cancellation and Interruption insurance when added to an Emergency Medical purchase. Not part of this calculation."
+    }
+  },
+
+  "coverageSummary": [
+    "Emergency medical coverage up to $5 million",
+    "24 essential benefits, from hospital and ambulance to emergency dental",
+    "24/7 travel assistance and virtual care",
+    "Single trip up to 365 days, or annual multi-trip with 15 or 30 days per trip"
+  ],
+
+  "notes": [
+    "Rates are per person. Single-trip rates are per day at the $250 deductible; other deductibles use the multipliers.",
+    "Multi-trip annual rates are shown at the $0 deductible; other deductibles use the multipliers.",
+    "Premiums charged may be subject to tax.",
+    "Trip Cancellation and Interruption and Trip Delay are separate products with their own rates and are not included here.",
+    "Products not offered in Quebec, New Brunswick and Nunavut.",
+    "Transcription remarks: the 60-64 Star 101-120 day cell ($4.48) is printed in grey in the brochure; a few cells are non-monotonic as printed (65-69 Standard 81-100 = $19.63; 75-79 Star 141-160 = $21.91; 60-64 Select+ 31-60 = $5.83; 75-79 Star 61-80 = $16.82). They are transcribed as printed."
+  ]
+}

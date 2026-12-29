@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "updated": "2026-12-29",
+  "products": {
+    "travel-outside":  { "label": "Travel outside Canada",            "engine": "quoteTravelOutside" },
+    "visitors-canada": { "label": "Visitors to Canada and Super Visa", "engine": "quoteVisitorsCanada" },
+    "student":         { "label": "International students",           "engine": null },
+    "expat":           { "label": "Expats",                            "engine": null },
+    "health":          { "label": "Individual health plans",           "engine": null }
+  },
+  "insurers": [
+    {
+      "id": "gms-travelstar",
+      "insurer": "GMS",
+      "insurerFull": "Group Medical Services",
+      "name": "TravelStar Emergency Medical",
+      "productKind": "travel-outside",
+      "rateFile": "rates/gms-travelstar.json",
+      "agentLink": "https://online.gms.ca/cims/web/travel/applicant.aspx?agentid=326259",
+      "buyLabel": "Buy at GMS",
+      "includes": [
+        "Emergency medical up to $5 million",
+        "Hospital, ambulance, emergency dental, 24 essential benefits",
+        "24/7 travel assistance and virtual care",
+        "Up to six children under 16 free on a single-trip plan"
+      ],
+      "notes": "Rates from the TravelStar brochure effective 22 Aug 2024. Not offered in Quebec, New Brunswick and Nunavut.",
+      "status": "live"
+    },
+    {
+      "id": "dest-leisure",
+      "insurer": "Destination Travel Group",
+      "insurerFull": "Destination Travel Group Inc.",
+      "name": "Travel Leisure Plan",
+      "productKind": "travel-outside",
+      "rateFile": null,
+      "agentLink": "https://www.desttravel.com/?id=b29f1893-7c82-452a-a89f-6521037edaa4#/insuranceproducts/travelleisureinsurance/quote/planprofile",
+      "buyLabel": "Get a quote at Destination",
+      "includes": [],
+      "notes": "Rate table not loaded yet. Owner to obtain the current rate sheet from Destination.",
+      "status": "placeholder"
+    },
+    {
+      "id": "gms-visitors",
+      "insurer": "GMS",
+      "insurerFull": "Group Medical Services",
+      "name": "Immigrants & Visitors to Canada",
+      "productKind": "visitors-canada",
+      "rateFile": null,
+      "agentLink": "https://online.gms.ca/cims/web/travel/broker.aspx?p=vtc&agentid=326259",
+      "buyLabel": "Buy at GMS",
+      "includes": [],
+      "notes": "Rate table not loaded yet. Owner to obtain the current Visitors to Canada rate sheet from GMS.",
+      "status": "placeholder"
+    },
+    {
+      "id": "dest-visitors",
+      "insurer": "Destination Travel Group",
+      "insurerFull": "Destination Travel Group Inc.",
+      "name": "Visitor to Canada",
+      "productKind": "visitors-canada",
+      "rateFile": null,
+      "agentLink": "https://www.desttravel.com/?id=b29f1893-7c82-452a-a89f-6521037edaa4#/insuranceproducts/visitortocanadainsurance/quote/planprofile",
+      "buyLabel": "Get a quote at Destination",
+      "includes": [],
+      "notes": "Rate table not loaded yet. Owner to obtain the current Visitor to Canada rate sheet from Destination.",
+      "status": "placeholder"
+    }
+  ]
+}

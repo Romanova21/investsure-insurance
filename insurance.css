@@ -209,6 +209,51 @@ mark.todo{background:var(--todo-bg);color:var(--todo-ink);border:1px dashed curr
 .licence li{margin-bottom:6px}
 .article-meta{font-size:14.5px;color:var(--ink-2);margin-top:-10px;margin-bottom:28px}
 
+/* ---------- quotes / compare prices ---------- */
+.quote-grid{display:grid;gap:28px;grid-template-columns:minmax(0,1fr);align-items:start}
+@media (min-width:900px){.quote-grid{grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:36px}}
+.quote-grid>*{min-width:0}
+.qform{display:grid;gap:16px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;box-shadow:var(--shadow)}
+.qform fieldset{margin:0;padding:0;border:0;min-width:0;display:grid;gap:10px}
+.qform legend,.qform .lbl{display:block;font-family:var(--head);font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px;padding:0}
+.qform .field{display:grid;gap:6px;min-width:0}
+.qform .row2{display:grid;gap:12px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:419px){.qform .row2{grid-template-columns:minmax(0,1fr)}}
+.qform input[type=date],.qform input[type=number],.qform select{width:100%;max-width:100%;min-width:0;min-height:48px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--sand);border:1.5px solid var(--line-2);border-radius:var(--radius-sm)}
+.qform input:focus-visible,.qform select:focus-visible{outline:3px solid var(--teal-text);outline-offset:1px}
+.qform input[aria-invalid="true"]{border-color:var(--coral-dark)}
+.qform .opt{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.45;cursor:pointer;padding:4px 0}
+.qform .opt input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--coral)}
+.qform .hint{font-size:13.5px;color:var(--ink-2);margin:0}
+.qform .qsummary{font-size:14.5px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px;margin:0}
+.qerr{border:1.5px solid var(--coral-dark);background:var(--surface);color:var(--ink);border-radius:var(--radius-sm);padding:16px 18px;font-size:15.5px}
+.qerr b{color:var(--coral-dark)}
+.qcards{display:grid;gap:18px;grid-template-columns:1fr}
+.qcard{display:flex;flex-direction:column;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;box-shadow:var(--shadow)}
+.qcard .tag{display:inline-block;align-self:flex-start;font-family:var(--head);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-text);background:var(--teal-soft);padding:5px 11px;border-radius:999px}
+.qcard h3{font-size:22px;margin:0}
+.qcard .price{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 14px;margin:4px 0 2px}
+.qcard .price .amt{font-family:var(--head);font-size:clamp(34px,5vw,44px);font-weight:700;letter-spacing:-.02em;color:var(--teal-text);line-height:1}
+.qcard .price .from{font-family:var(--head);font-size:15px;font-weight:600;color:var(--ink-2)}
+.qcard .price .per{font-size:15px;color:var(--ink-2)}
+.qcard .incl{margin:4px 0 0;padding:0 0 0 18px;color:var(--ink-2);font-size:15px;display:grid;gap:3px}
+.qcard .note{font-size:14px;color:var(--ink-2);margin:0;padding-left:18px;position:relative}
+.qcard .note::before{content:"\2013";position:absolute;left:4px}
+.qcard .warn{font-size:14.5px;color:var(--todo-ink);background:var(--todo-bg);border-radius:8px;padding:8px 12px;margin:0}
+.qcard .go{margin-top:8px}
+.qcard .go .btn{width:100%}
+@media (min-width:700px){.qcard .go .btn{width:auto}}
+.qcard .fine{font-size:13px;color:var(--ink-2);margin:0}
+.qcard--muted{background:transparent;box-shadow:none;border-style:dashed;opacity:.85}
+.qcard--muted h3{color:var(--ink-2)}
+.qcard--muted .status{font-family:var(--head);font-weight:600;color:var(--ink-2);margin:0}
+.qcard.is-best{border-color:var(--coral);box-shadow:0 0 0 4px rgba(227,107,79,.18),var(--shadow)}
+.disclaimer{font-size:14.5px;line-height:1.6;color:var(--ink-2);max-width:82ch;border-left:3px solid var(--coral);padding-left:16px;margin-top:28px}
+.howto{display:grid;gap:16px;grid-template-columns:1fr}
+@media (min-width:800px){.howto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.howto div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px 20px;font-size:15.5px;color:var(--ink-2)}
+.howto b{color:var(--ink);font-family:var(--head);font-weight:600}
+
 /* ---------- footer ---------- */
 footer.site{background:var(--teal-deep);color:var(--on-teal-2);padding:clamp(44px,6vw,72px) 0 34px;font-size:15px}
 footer.site a{color:var(--on-teal)}

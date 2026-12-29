@@ -5,6 +5,7 @@
 ## What we do
 - Online purchase of seven plans from two Canadian insurers: Group Medical Services (GMS) and Destination Travel Group Inc. The quote, health questions, eligibility rules, price and payment are all on the insurer's secure site; there is no extra fee for buying through us.
 - A "Which plan fits?" helper on the home page: three questions, nothing sent anywhere, points at the right card.
+- A price comparison page (/quotes/): one form, the insurers' prices side by side for emergency medical travel insurance outside Canada, worked out in the browser from each insurer's published rate table (GMS TravelStar, rates effective 22 Aug 2024). Estimates only; the insurer's site confirms the price. Visitors to Canada comparison is being added.
 - Plain-language advice pages on life insurance, critical illness and disability, travel insurance and visitor / Super Visa insurance.
 
 ## Facts
@@ -17,6 +18,7 @@
 
 ## Pages
 - Buy online (home): https://insurance.investsure.ca/
+- Compare travel insurance prices: https://insurance.investsure.ca/quotes/
 - Advice overview: https://insurance.investsure.ca/advice/index.html
 - Life insurance: https://insurance.investsure.ca/advice/life.html
 - Critical illness and disability: https://insurance.investsure.ca/advice/illness.html

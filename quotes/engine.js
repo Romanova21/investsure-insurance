@@ -1,0 +1,253 @@
+/* Investsure quote engine, v1. Pure functions, no DOM, no network.
+   Works in the browser (type="module") and in Node (node --test).
+
+   Conventions
+   - Days are counted inclusive of both dates: a trip from 1 March to 10 March is 10 days.
+     A trip that starts and ends on the same day is 1 day.
+   - Age is the age on the trip start date (for a multi-trip plan: on the policy start date,
+     or today when no date is given). Dates are "YYYY-MM-DD" strings, handled in UTC.
+   - Money is rounded to cents once, at the end. Multipliers are applied in this order:
+     base rate x deductible x smoker x companion.
+   - Validation problems throw a QuoteError with a plain-English message.
+     "Not available" (e.g. multi-trip at 80+) is not an error: the result has available:false. */
+
+export class QuoteError extends Error {
+  constructor(message, field) { super(message); this.name = "QuoteError"; this.field = field || null; }
+}
+
+const DAY = 86400000;
+
+export function parseDate(s, label) {
+  if (s instanceof Date) return Date.UTC(s.getFullYear(), s.getMonth(), s.getDate());
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "").trim());
+  if (!m) throw new QuoteError(`Please enter the ${label} as a date.`, label);
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+  const d = new Date(t);
+  if (d.getUTCFullYear() !== +m[1] || d.getUTCMonth() !== +m[2] - 1 || d.getUTCDate() !== +m[3]) {
+    throw new QuoteError(`The ${label} is not a real calendar date.`, label);
+  }
+  return t;
+}
+
+export function todayUTC(now) {
+  const d = now ? new Date(now) : new Date();
+  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+}
+
+/* Inclusive day count between two UTC midnights. */
+export function daysInclusive(startT, endT) {
+  return Math.round((endT - startT) / DAY) + 1;
+}
+
+/* Completed years between birth date and a reference date (both UTC midnights). */
+export function ageOn(birthT, refT) {
+  const b = new Date(birthT), r = new Date(refT);
+  let age = r.getUTCFullYear() - b.getUTCFullYear();
+  const beforeBirthday = r.getUTCMonth() < b.getUTCMonth() ||
+    (r.getUTCMonth() === b.getUTCMonth() && r.getUTCDate() < b.getUTCDate());
+  if (beforeBirthday) age -= 1;
+  return age;
+}
+
+/* Round to cents, half up. The 1e-6 nudge keeps 27.455 (= 28.90 x 0.95 in floating point
+   27.454999...) from rounding down. */
+export function roundMoney(x) { return Math.round(x * 100 + 1e-6) / 100; }
+
+export function findAgeBand(table, age) {
+  return table.ageBands.find(b => age >= b.minAge && (b.maxAge === null || age <= b.maxAge)) || null;
+}
+
+export function findDurationBand(bands, days) {
+  return bands.find(b => days >= b.minDays && days <= b.maxDays) || null;
+}
+
+function resolveAge(input, refT) {
+  if (input.age !== undefined && input.age !== null && input.age !== "") {
+    const a = Number(input.age);
+    if (!Number.isInteger(a) || a < 0 || a > 120) throw new QuoteError("Please enter an age between 0 and 120.", "age");
+    return a;
+  }
+  if (input.birthDate) {
+    const b = parseDate(input.birthDate, "date of birth");
+    if (b > refT) throw new QuoteError("The date of birth is after the trip start. Please check it.", "birthDate");
+    const a = ageOn(b, refT);
+    if (a > 120) throw new QuoteError("Please check the date of birth; the age comes out above 120.", "birthDate");
+    return a;
+  }
+  throw new QuoteError("Please enter the traveller's date of birth.", "birthDate");
+}
+
+function resolveDeductible(input, allowed) {
+  const d = input.deductible === undefined || input.deductible === null || input.deductible === "" ? 250 : Number(input.deductible);
+  if (!Object.prototype.hasOwnProperty.call(allowed, String(d))) {
+    throw new QuoteError(`The deductible must be one of: ${Object.keys(allowed).map(k => "$" + Number(k).toLocaleString("en-CA")).join(", ")}.`, "deductible");
+  }
+  return d;
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Travel outside Canada: emergency medical, per-person                      */
+/* -------------------------------------------------------------------------- */
+
+export function quoteTravelOutside(table, input, options) {
+  if (!table || table.productKind !== "travel-outside") throw new QuoteError("This rate table is not a travel-outside-Canada table.");
+  input = input || {};
+  const now = todayUTC(options && options.now);
+  const notes = [], warnings = [], applied = [];
+
+  const multiTrip = input.multiTrip === true ? 30 : (input.multiTrip ? Number(input.multiTrip) : false);
+  if (multiTrip !== false && !table.multiTrip.tripLengths.includes(multiTrip)) {
+    throw new QuoteError(`The multi-trip plan covers ${table.multiTrip.tripLengths.join(" or ")} days per trip. Please pick one of those.`, "multiTrip");
+  }
+
+  // Dates
+  let startT = null, endT = null, days = null;
+  if (input.tripStart) startT = parseDate(input.tripStart, "trip start date");
+  if (input.tripEnd) endT = parseDate(input.tripEnd, "trip end date");
+  if (startT !== null && endT !== null) {
+    if (endT < startT) throw new QuoteError("The trip end date is before the trip start date.", "tripEnd");
+    days = daysInclusive(startT, endT);
+  } else if (input.days !== undefined && input.days !== null && input.days !== "") {
+    days = Number(input.days);
+    if (!Number.isInteger(days) || days < 1) throw new QuoteError("Please enter the number of days as a whole number of 1 or more.", "days");
+  }
+  const refT = startT !== null ? startT : now;
+  const age = resolveAge(input, refT);
+  const band = findAgeBand(table, age);
+  if (!band) throw new QuoteError("No rate band exists for this age.", "age");
+
+  if (startT !== null && startT < now) {
+    warnings.push("The trip start date is in the past. Travel coverage has to be bought before you leave Canada.");
+  }
+
+  // Class (rate class for 60+ is set by the insurer's medical questionnaire)
+  const classes = Object.keys(multiTrip === false ? (table.singleTrip.perDayRates[band.id] || {}) : (table.multiTrip.annualRates[band.id] || {}));
+  let rateClass = table.defaultClass;
+  let priceIsFrom = false;
+  if (input.rateClass) {
+    if (!table.classes.includes(input.rateClass)) throw new QuoteError(`Unknown rate class "${input.rateClass}".`, "rateClass");
+    rateClass = input.rateClass;
+  }
+  if (age >= table.questionnaireFromAge) {
+    if (!input.rateClass) priceIsFrom = true;
+    notes.push(`At ${age} the insurer's medical questionnaire decides the rate class (${table.classes.join(", ")}). The price shown is the ${rateClass} rate; a higher class costs more.`);
+  } else if (input.rateClass && input.rateClass !== table.defaultClass) {
+    rateClass = table.defaultClass;
+    notes.push(`Under ${table.questionnaireFromAge} only the ${table.defaultClass} rate applies.`);
+  }
+
+  const smokerApplies = !!input.smoker && age >= table.surcharges.smoker.minAge;
+  if (input.smoker && !smokerApplies) notes.push(`The smoking surcharge applies from age ${table.surcharges.smoker.minAge}; it is not applied here.`);
+
+  const base = {
+    insurerId: table.id, insurer: table.insurer, product: table.product,
+    currency: table.currency, effectiveDate: table.effectiveDate,
+    age, ageBand: band.label, class: rateClass, priceIsFrom,
+    multiTrip, days, premium: null, perDay: null, available: true,
+    appliedMultipliers: applied, notes, warnings,
+    agentLink: table.agentLink
+  };
+
+  /* ---------- multi-trip annual ---------- */
+  if (multiTrip !== false) {
+    const deductible = resolveDeductible(input, table.multiTrip.deductibleMultipliers);
+    const bandRates = table.multiTrip.annualRates[band.id];
+    if (!bandRates) {
+      warnings.push(table.multiTrip.notAvailableNote || `No multi-trip annual rate is published for age ${band.label}.`);
+      return Object.assign(base, { available: false, deductible });
+    }
+    const classRates = bandRates[rateClass];
+    if (!classRates || classRates[String(multiTrip)] === undefined) throw new QuoteError("No multi-trip rate for this class and trip length.");
+    const annual = classRates[String(multiTrip)];
+    applied.push({ name: "annual rate", value: annual, detail: `${band.label}, ${rateClass}, ${multiTrip} days per trip` });
+    let premium = annual;
+    const dm = table.multiTrip.deductibleMultipliers[String(deductible)];
+    premium *= dm; applied.push({ name: "deductible", value: dm, detail: `$${deductible.toLocaleString("en-CA")} deductible` });
+    if (smokerApplies) { premium *= table.surcharges.smoker.multiplier; applied.push({ name: "smoker", value: table.surcharges.smoker.multiplier, detail: "tobacco in the last two years" }); }
+    if (days !== null && days > multiTrip) {
+      warnings.push(`Your trip is ${days} days, but the multi-trip plan covers ${multiTrip} days per trip. Choose the longer plan or add a single-trip plan for the extra days.`);
+    }
+    if (input.companions) notes.push("The 5% companion discount applies to single-trip plans only.");
+    if (input.childrenUnder16) notes.push("Children are free on a single-trip plan only; on a multi-trip plan each child is priced separately.");
+    notes.push("Annual price per person, unlimited trips in the policy year.");
+    return Object.assign(base, { premium: roundMoney(premium), perDay: null, deductible, annualRate: annual, available: true });
+  }
+
+  /* ---------- single trip ---------- */
+  if (days === null) throw new QuoteError("Please enter the trip start and end dates.", "tripStart");
+  if (days > table.singleTrip.maxDays) throw new QuoteError(`A single-trip plan covers at most ${table.singleTrip.maxDays} days. Your trip is ${days} days.`, "tripEnd");
+  const deductible = resolveDeductible(input, table.singleTrip.deductibleMultipliers);
+  const dband = findDurationBand(table.singleTrip.durationBands, days);
+  if (!dband) {
+    warnings.push(`The published table covers trips up to ${table.singleTrip.durationBands[table.singleTrip.durationBands.length - 1].maxDays} days. For ${days} days the insurer's site quotes the price.`);
+    return Object.assign(base, { available: false, deductible });
+  }
+  const idx = table.singleTrip.durationBands.indexOf(dband);
+  const rates = table.singleTrip.perDayRates[band.id] && table.singleTrip.perDayRates[band.id][rateClass];
+  if (!rates) throw new QuoteError("No single-trip rate for this age and class.");
+  const perDayBase = rates[idx];
+  applied.push({ name: "per-day rate", value: perDayBase, detail: `${band.label}, ${rateClass}, ${dband.id} days` });
+  applied.push({ name: "days", value: days, detail: "both dates counted" });
+  let premium = perDayBase * days;
+  const dm = table.singleTrip.deductibleMultipliers[String(deductible)];
+  premium *= dm; applied.push({ name: "deductible", value: dm, detail: `$${deductible.toLocaleString("en-CA")} deductible` });
+  if (smokerApplies) { premium *= table.surcharges.smoker.multiplier; applied.push({ name: "smoker", value: table.surcharges.smoker.multiplier, detail: "tobacco in the last two years" }); }
+  const companions = Number(input.companions || 0);
+  if (companions > 0 && table.discounts && table.discounts.companion) {
+    const cm = 1 - table.discounts.companion.percent / 100;
+    premium *= cm; applied.push({ name: "companion discount", value: cm, detail: `${table.discounts.companion.percent}% when bought together with a family member over 16` });
+    notes.push(`Companion discount of ${table.discounts.companion.percent}% applied; each family member over 16 buying together gets it.`);
+  }
+
+  // Children under 16: free up to the limit on a single-trip plan; extra children at the Under 18 rate.
+  let childrenAdded = 0;
+  const kids = Number(input.childrenUnder16 || 0);
+  if (kids > 0 && table.discounts && table.discounts.childrenFree && age >= 18) {
+    const free = Math.min(kids, table.discounts.childrenFree.maxChildren);
+    notes.push(`${free} ${free === 1 ? "child" : "children"} under ${table.discounts.childrenFree.underAge} travel free on this single-trip plan.`);
+    const extra = kids - free;
+    if (extra > 0) {
+      const kidBand = findAgeBand(table, 0);
+      const kidRate = table.singleTrip.perDayRates[kidBand.id][table.defaultClass][idx];
+      childrenAdded = kidRate * days * dm * extra;
+      applied.push({ name: "extra children", value: extra, detail: `beyond ${table.discounts.childrenFree.maxChildren} free, at the Under 18 rate $${kidRate}/day` });
+      notes.push(`${extra} more ${extra === 1 ? "child is" : "children are"} charged at the Under 18 rate.`);
+    }
+  } else if (kids > 0) {
+    notes.push("Children travel free only with an adult's single-trip plan.");
+  }
+  premium += childrenAdded;
+  const total = roundMoney(premium);
+  return Object.assign(base, { premium: total, perDay: roundMoney(total / days), deductible, perDayRate: perDayBase, durationBand: dband.id, available: true });
+}
+
+/* -------------------------------------------------------------------------- */
+/*  Generic compare across the registry                                       */
+/* -------------------------------------------------------------------------- */
+
+const ENGINES = { quoteTravelOutside };
+
+/* registry = insurers.json; tables = { [insurerId]: rateTable } already loaded by the caller
+   (the engine does no I/O). Returns entries sorted: priced quotes by premium, then
+   unavailable, then placeholders ("rates not loaded"). Input validation errors throw. */
+export function compare(registry, product, input, tables, options) {
+  if (!registry || !registry.products || !registry.products[product]) throw new QuoteError(`Unknown product "${product}".`);
+  const engineName = registry.products[product].engine;
+  const engine = engineName && ENGINES[engineName];
+  tables = tables || {};
+  const entries = [];
+  for (const ins of registry.insurers) {
+    if (ins.productKind !== product) continue;
+    const entry = { id: ins.id, insurer: ins.insurer, name: ins.name, status: ins.status, agentLink: ins.agentLink, buyLabel: ins.buyLabel || "Buy", includes: ins.includes || [], notes: ins.notes || "", quote: null, message: null };
+    if (ins.status !== "live") { entry.message = "rates not loaded"; entries.push(entry); continue; }
+    const table = tables[ins.id];
+    if (!table) { entry.status = "missing"; entry.message = "rate table not loaded"; entries.push(entry); continue; }
+    if (!engine) { entry.status = "missing"; entry.message = "no engine for this product yet"; entries.push(entry); continue; }
+    entry.quote = engine(table, input, options);
+    if (!entry.quote.available) entry.message = entry.quote.warnings[entry.quote.warnings.length - 1] || "not available";
+    entries.push(entry);
+  }
+  const rank = e => e.quote && e.quote.available ? 0 : e.quote ? 1 : e.status === "missing" ? 2 : 3;
+  entries.sort((a, b) => rank(a) - rank(b) || ((a.quote && a.quote.premium) || 0) - ((b.quote && b.quote.premium) || 0));
+  return { product, label: registry.products[product].label, entries };
+}
