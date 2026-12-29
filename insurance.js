@@ -32,9 +32,7 @@
     "student": { group:"students-expats", cards:["dest-student"], title:"International student",
       text:"A student plan covers medical costs while a provincial health plan does not apply to you. Check on the insurer's site whether your school and your permit qualify." },
     "expat": { group:"students-expats", cards:["dest-expat"], title:"Living abroad",
-      text:"An expat plan is for someone living outside their home country for a longer period, not for a holiday. The insurer's site shows who is eligible before you pay." },
-    "health": { group:"health", cards:["gms-health"], title:"Health costs at home",
-      text:"Individual health plans add coverage for costs the provincial plan leaves out, such as dental and prescription drugs. This is not travel insurance." }
+      text:"An expat plan is for someone living outside their home country for a longer period, not for a holiday. The insurer's site shows who is eligible before you pay." }
   };
 
   function val(name){
