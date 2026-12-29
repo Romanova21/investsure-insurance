@@ -1,43 +1,219 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://insurance.investsure.ca/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/ru/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/uk/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/"/>
   </url>
   <url>
     <loc>https://insurance.investsure.ca/quotes/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/quotes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/quotes/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/quotes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/quotes/"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/ru/quotes/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/quotes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/quotes/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/quotes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/quotes/"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/uk/quotes/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/quotes/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/quotes/"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/quotes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/quotes/"/>
   </url>
   <url>
     <loc>https://insurance.investsure.ca/about.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/about.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/about.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/ru/about.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/about.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/about.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/uk/about.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/about.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/about.html"/>
   </url>
   <url>
     <loc>https://insurance.investsure.ca/advice/index.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/index.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/ru/advice/index.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/index.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/uk/advice/index.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/index.html"/>
   </url>
   <url>
     <loc>https://insurance.investsure.ca/advice/life.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/life.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/life.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/life.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/life.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/ru/advice/life.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/life.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/life.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/life.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/life.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/uk/advice/life.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/life.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/life.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/life.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/life.html"/>
   </url>
   <url>
     <loc>https://insurance.investsure.ca/advice/illness.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/illness.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/illness.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/illness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/illness.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/ru/advice/illness.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/illness.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/illness.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/illness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/illness.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/uk/advice/illness.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/illness.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/illness.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/illness.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/illness.html"/>
   </url>
   <url>
     <loc>https://insurance.investsure.ca/advice/travel.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/travel.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/travel.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/travel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/travel.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/ru/advice/travel.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/travel.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/travel.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/travel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/travel.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/uk/advice/travel.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/travel.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/travel.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/travel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/travel.html"/>
   </url>
   <url>
     <loc>https://insurance.investsure.ca/advice/visitors.html</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/visitors.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/visitors.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/visitors.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/visitors.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/ru/advice/visitors.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/visitors.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/visitors.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/visitors.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/visitors.html"/>
+  </url>
+  <url>
+    <loc>https://insurance.investsure.ca/uk/advice/visitors.html</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/advice/visitors.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/advice/visitors.html"/>
+    <xhtml:link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/advice/visitors.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/advice/visitors.html"/>
   </url>
 </urlset>

@@ -12,6 +12,13 @@
 <meta property="og:image" content="https://insurance.investsure.ca/investsure-logo.png">
 <meta name="twitter:card" content="summary">
 <link rel="canonical" href="https://insurance.investsure.ca/quotes/">
+<link rel="alternate" hreflang="en" href="https://insurance.investsure.ca/quotes/">
+<link rel="alternate" hreflang="ru" href="https://insurance.investsure.ca/ru/quotes/">
+<link rel="alternate" hreflang="uk" href="https://insurance.investsure.ca/uk/quotes/">
+<link rel="alternate" hreflang="x-default" href="https://insurance.investsure.ca/quotes/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="ru_RU">
+<meta property="og:locale:alternate" content="uk_UA">
 <meta name="theme-color" content="#0b2f57">
 <link rel="icon" href="../investsure-logo.png">
 <script>document.documentElement.classList.add("js");</script>
@@ -38,6 +45,9 @@
       <a href="../advice/index.html">Advice</a>
       <a href="../about.html">About</a>
       <a class="ext" href="https://www.investsure.ca/">Mortgages</a>
+    </nav>
+    <nav class="lang" aria-label="Language">
+      <a href="index.html" lang="en" hreflang="en" aria-current="true">EN</a><span class="sep" aria-hidden="true">·</span><a href="../ru/quotes/index.html" lang="ru" hreflang="ru">RU</a><span class="sep" aria-hidden="true">·</span><a href="../uk/quotes/index.html" lang="uk" hreflang="uk">UK</a>
     </nav>
   </div>
 </header>
@@ -199,12 +209,17 @@
   </div>
 </footer>
 
+<script src="../i18n/en.js"></script>
 <script src="../insurance.js"></script>
 <script type="module">
 import { compare, QuoteError } from "./engine.js";
 
+/* All visible strings come from window.I18N (i18n/en.js, ru.js, uk.js), loaded above. */
+const T = window.I18N.quotes, LOCALE = window.I18N.locale;
+const ENGINE_OPTS = window.I18N.engine ? { messages: window.I18N.engine } : undefined;
 const PRODUCT = "travel-outside";
 const form = document.getElementById("quoteForm");
+const DATA_BASE = form.dataset.base || "";   /* where insurers.json and rates/ live, relative to this page */
 const out = document.getElementById("results");
 const summary = document.getElementById("qsummary");
 const datesBox = document.getElementById("dates");
@@ -212,9 +227,13 @@ const together = document.getElementById("together");
 const $ = id => document.getElementById(id);
 
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-function money(n){ return "$" + n.toLocaleString("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function money(n){ return "$" + n.toLocaleString(LOCALE, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function dollars(n){ return "$" + n.toLocaleString(LOCALE); }
 function iso(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
-function fmtDate(s){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if(!m) return s; return new Date(Date.UTC(+m[1], +m[2]-1, +m[3])).toLocaleDateString("en-CA", { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" }); }
+function fmtDate(s){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if(!m) return s; return new Date(Date.UTC(+m[1], +m[2]-1, +m[3])).toLocaleDateString(LOCALE, { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" }); }
+function band(label){ return (T.bandLabels && T.bandLabels[label]) || label; }
+/* per-language texts for an insurer entry (buyLabel, includes, notes) override quotes/insurers.json */
+function loc(e){ const o = T.insurers && T.insurers[e.id]; return o ? Object.assign({}, e, o) : e; }
 
 /* Example pre-filled so a price shows at once: a 40-year-old, a 10-day trip starting in two weeks. */
 (function prefill(){
@@ -232,12 +251,12 @@ let registry = null, tables = {}, loadError = null;
 
 async function load(){
   try{
-    const r = await fetch("insurers.json", { cache: "no-cache" });
+    const r = await fetch(DATA_BASE + "insurers.json", { cache: "no-cache" });
     if(!r.ok) throw new Error("insurers.json " + r.status);
     registry = await r.json();
     const live = registry.insurers.filter(i => i.productKind === PRODUCT && i.status === "live" && i.rateFile);
     await Promise.all(live.map(async i => {
-      const rr = await fetch(i.rateFile, { cache: "no-cache" });
+      const rr = await fetch(DATA_BASE + i.rateFile, { cache: "no-cache" });
       if(!rr.ok) throw new Error(i.rateFile + " " + rr.status);
       tables[i.id] = await rr.json();
     }));
@@ -272,51 +291,52 @@ function markInvalid(field){
 }
 
 function cardLive(e, best){
+  e = loc(e);
   const q = e.quote;
   const lines = [];
   lines.push('<span class="tag">' + esc(e.insurer) + "</span>");
   lines.push("<h3>" + esc(e.name) + "</h3>");
   if(q.available){
-    const per = q.multiTrip === false
-      ? "<span class=\"per\">" + money(q.perDay) + " per day · " + q.days + " days</span>"
-      : "<span class=\"per\">per year · unlimited trips up to " + q.multiTrip + " days each</span>";
-    lines.push('<div class="price">' + (q.priceIsFrom ? '<span class="from">from</span>' : "") + '<span class="amt">' + money(q.premium) + "</span>" + per + "</div>");
-    if(q.priceIsFrom) lines.push('<p class="note">' + esc(q.class) + " rate; the medical questionnaire may place you in a higher class.</p>");
-    lines.push('<p class="fine">Age ' + q.age + " (" + esc(q.ageBand) + ") · $" + q.deductible.toLocaleString("en-CA") + " deductible" + (q.appliedMultipliers.some(m => m.name === "smoker") ? " · smoker surcharge" : "") + (q.appliedMultipliers.some(m => m.name === "companion discount") ? " · companion discount" : "") + "</p>");
+    const per = '<span class="per">' + esc(q.multiTrip === false ? T.perDayLine(money(q.perDay), q.days) : T.perYearLine(q.multiTrip)) + "</span>";
+    lines.push('<div class="price">' + (q.priceIsFrom ? '<span class="from">' + esc(T.from) + '</span>' : "") + '<span class="amt">' + money(q.premium) + "</span>" + per + "</div>");
+    if(q.priceIsFrom) lines.push('<p class="note">' + esc(T.classNote(q.class)) + "</p>");
+    lines.push('<p class="fine">' + esc(T.fineLine(q.age, band(q.ageBand), dollars(q.deductible), q.appliedMultipliers.some(m => m.name === "smoker"), q.appliedMultipliers.some(m => m.name === "companion discount"))) + "</p>");
   }else{
-    lines.push('<p class="status">No price for this case</p>');
+    lines.push('<p class="status">' + esc(T.noPrice) + '</p>');
   }
   q.warnings.forEach(w => lines.push('<p class="warn">' + esc(w) + "</p>"));
-  q.notes.filter(n => !(q.priceIsFrom && /questionnaire/.test(n))).forEach(n => lines.push('<p class="note">' + esc(n) + "</p>"));
+  const qre = new RegExp(T.questionnairePattern, "i");
+  q.notes.filter(n => !(q.priceIsFrom && qre.test(n))).forEach(n => lines.push('<p class="note">' + esc(n) + "</p>"));
   if(e.includes.length) lines.push('<ul class="incl">' + e.includes.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul>");
   lines.push('<p class="go"><a class="btn" href="' + esc(e.agentLink) + '" target="_blank" rel="noopener">' + esc(e.buyLabel) + "</a></p>");
-  lines.push('<p class="fine">Rate table effective ' + esc(fmtDate(q.effectiveDate)) + ". The insurer's site confirms the price.</p>");
+  lines.push('<p class="fine">' + esc(T.rateTableLine(fmtDate(q.effectiveDate))) + "</p>");
   return '<article class="qcard' + (best ? " is-best" : "") + '" id="q-' + esc(e.id) + '">' + lines.join("") + "</article>";
 }
 
 function cardMuted(e){
-  return '<article class="qcard qcard--muted" id="q-' + esc(e.id) + '"><span class="tag">' + esc(e.insurer) + "</span><h3>" + esc(e.name) + '</h3><p class="status">Rates not loaded yet</p><p class="fine">' + esc(e.notes || "") + '</p><p class="go"><a class="btn btn--line" href="' + esc(e.agentLink) + '" target="_blank" rel="noopener">' + esc(e.buyLabel) + "</a></p></article>";
+  e = loc(e);
+  return '<article class="qcard qcard--muted" id="q-' + esc(e.id) + '"><span class="tag">' + esc(e.insurer) + "</span><h3>" + esc(e.name) + '</h3><p class="status">' + esc(T.ratesNotLoaded) + '</p><p class="fine">' + esc(e.notes || "") + '</p><p class="go"><a class="btn btn--line" href="' + esc(e.agentLink) + '" target="_blank" rel="noopener">' + esc(e.buyLabel) + "</a></p></article>";
 }
 
 function render(){
   const plan = form.querySelector('input[name="plan"]:checked').value;
   const single = plan === "single";
-  datesBox.querySelector('label[for="tripStart"]').textContent = single ? "Trip start" : "Policy start";
-  datesBox.querySelector('label[for="tripEnd"]').textContent = single ? "Trip end" : "First trip ends (optional)";
+  datesBox.querySelector('label[for="tripStart"]').textContent = single ? T.tripStart : T.policyStart;
+  datesBox.querySelector('label[for="tripEnd"]').textContent = single ? T.tripEnd : T.firstTripEnds;
   $("tripEnd").required = single;
   together.hidden = !single;
 
   if(loadError){
-    out.innerHTML = '<p class="qerr"><b>The rate tables could not be loaded.</b> Open this page from the website (https://insurance.investsure.ca/quotes/) rather than as a file, or get the quote on the insurer\'s site from the <a href="../index.html#travel-outside">Buy online</a> page.</p>';
+    out.innerHTML = '<p class="qerr">' + T.loadError + '</p>';
     summary.textContent = "";
     return;
   }
-  if(!registry){ out.innerHTML = '<p class="muted">Loading rate tables…</p>'; return; }
+  if(!registry){ out.innerHTML = '<p class="muted">' + esc(T.loading) + '</p>'; return; }
 
   let input;
   try{
     input = readInput();
-    const res = compare(registry, PRODUCT, input, tables);
+    const res = compare(registry, PRODUCT, input, tables, ENGINE_OPTS);
     markInvalid(null);
     const priced = res.entries.filter(e => e.quote && e.quote.available);
     const bestId = priced.length > 1 ? priced[0].id : null;
@@ -324,16 +344,16 @@ function render(){
     const q0 = res.entries.find(e => e.quote) && res.entries.find(e => e.quote).quote;
     if(q0){
       summary.textContent = single
-        ? "Age " + q0.age + " on departure · " + fmtDate(input.tripStart) + " to " + fmtDate(input.tripEnd) + " · " + q0.days + " days, both dates counted · $" + q0.deductible.toLocaleString("en-CA") + " deductible"
-        : "Age " + q0.age + " · annual plan, " + q0.multiTrip + " days per trip · $" + q0.deductible.toLocaleString("en-CA") + " deductible";
+        ? T.summarySingle(q0.age, fmtDate(input.tripStart), fmtDate(input.tripEnd), q0.days, dollars(q0.deductible))
+        : T.summaryMulti(q0.age, q0.multiTrip, dollars(q0.deductible));
     }
   }catch(e){
     if(e instanceof QuoteError){
       markInvalid(e.field);
-      out.innerHTML = '<p class="qerr"><b>Please check the form.</b> ' + esc(e.message) + "</p>";
+      out.innerHTML = '<p class="qerr"><b>' + esc(T.checkForm) + '</b> ' + esc(e.message) + "</p>";
       summary.textContent = "";
     }else{
-      out.innerHTML = '<p class="qerr"><b>Something went wrong working out the price.</b> ' + esc(e.message) + "</p>";
+      out.innerHTML = '<p class="qerr"><b>' + esc(T.somethingWrong) + '</b> ' + esc(e.message) + "</p>";
       throw e;
     }
   }

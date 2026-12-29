@@ -95,7 +95,13 @@ header.site .wrap{display:flex;align-items:center;flex-wrap:wrap;gap:12px;min-he
 .logo{display:inline-flex;align-items:center;line-height:0;border-radius:10px}
 .logo img{width:clamp(140px,16vw,180px)}
 @media (prefers-color-scheme: dark){.logo{background:#f3ede3;padding:6px 10px}}
-.menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:0 12px;margin-left:auto;background:transparent;border:1.5px solid var(--line-2);border-radius:12px;cursor:pointer}
+.menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:0 12px;margin-left:0;order:2;background:transparent;border:1.5px solid var(--line-2);border-radius:12px;cursor:pointer}
+/* language switcher: EN · RU · UK, same page in the other languages */
+nav.lang{display:flex;align-items:center;gap:6px;order:1;margin-left:auto;font-family:var(--head);font-size:13px;font-weight:600;letter-spacing:.06em;white-space:nowrap}
+nav.lang a{color:var(--ink-2);text-decoration:none;padding:6px 6px;border-radius:8px;min-width:30px;text-align:center}
+nav.lang a:hover{color:var(--navy-text);background:var(--navy-soft)}
+nav.lang a[aria-current]{color:var(--navy-text);background:var(--navy-soft)}
+nav.lang .sep{color:var(--line-2);user-select:none}
 .menu-toggle span{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s,opacity .2s}
 .menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
@@ -109,6 +115,7 @@ nav.main a.ext::after{content:" \2197";font-size:.85em}
 @media (min-width:900px){
   .menu-toggle{display:none}
   nav.main{display:flex;width:auto;order:0;flex-direction:row;align-items:center;gap:30px;margin-left:auto;border-top:0;padding-top:0}
+  nav.lang{margin-left:18px;padding-left:18px;border-left:1px solid var(--line)}
   nav.main a{padding:6px 0;border-bottom:2px solid transparent;font-size:15.5px}
   nav.main a:hover{border-bottom-color:var(--green)}
   nav.main a[aria-current="page"]{border-bottom-color:var(--green)}

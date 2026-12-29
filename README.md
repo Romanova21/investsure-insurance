@@ -23,12 +23,62 @@ lines read as two products of the same company.
 | `quotes/insurers.json` | Registry of insurer products: which are live, which rate file, which agent link |
 | `quotes/rates/*.json` | One rate table per insurer product, transcribed from the insurer's published rate sheet |
 | `quotes/engine.test.mjs` | Hand-computed test cases; run `node --test quotes/engine.test.mjs` |
-| `insurance.css`, `insurance.js` | Shared styles and behaviour (mobile menu, plan helper) |
+| `insurance.css`, `insurance.js` | Shared styles and behaviour (mobile menu, plan helper); `insurance.js` reads its texts from `window.I18N` |
+| `ru/`, `uk/` | Russian and Ukrainian versions of every page, same folder layout as the root (see "Languages") |
+| `i18n/en.js`, `i18n/ru.js`, `i18n/uk.js` | The strings the scripts show (helper results, quote page labels, engine messages), one file per language |
+| `i18n/GLOSSARY.md` | en / ru / uk terminology; the reference for any new text |
+| `scripts/check_i18n.mjs` | Quality gate: the three versions of every page have the same ids, anchors, links and images, correct hreflang, no untranslated English |
+| `scripts/browser_check.mjs` | Headless Chromium: every page in every language renders, the helper and the calculator work, no console errors |
 | `investsure-logo.png` | Logo, also used as the favicon |
 | `img/` | Illustrations (WebP) and small icons (PNG); sources and sizes in `img/CREDITS.md` |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | For search engines and AI assistants |
 | `CNAME` | Tells GitHub Pages the custom domain: `insurance.investsure.ca` |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
+
+## Languages
+
+English is the default and lives at the root. Russian lives under `ru/` and Ukrainian
+under `uk/`, and each folder mirrors the root file for file: `ru/index.html`,
+`ru/about.html`, `ru/advice/life.html`, `ru/quotes/index.html`, and the same under `uk/`.
+Only HTML is duplicated. Styles, scripts, images, the quote engine, the insurer registry
+and the rate tables are shared from the root and referenced with relative paths
+(`../insurance.css` from `ru/index.html`, `../../insurance.css` from `ru/advice/life.html`).
+
+Every page carries `<html lang>`, a canonical URL, four `hreflang` links (en, ru, uk and
+`x-default` = en), `og:locale`, JSON-LD with `inLanguage`, and a small switcher in the
+header (`nav.lang`, "EN · RU · UK") that links to the same page in the other languages.
+`sitemap.xml` lists all 24 URLs with `xhtml:link` alternates; `llms.txt` lists the Russian
+and Ukrainian pages.
+
+Where the texts live:
+
+- Page text: in the HTML of each language version.
+- Texts produced by scripts: `i18n/<lang>.js`, which defines `window.I18N` and is included
+  on every page immediately before `insurance.js`. It holds the helper results
+  (`I18N.helper`), the quotes page labels and formatting functions (`I18N.quotes`, including
+  per-insurer `buyLabel` / `includes` / `notes` that override `quotes/insurers.json`), and the
+  quote engine messages (`I18N.engine`, passed to `compare()` as `options.messages`; English
+  is `null` because the engine's own `MESSAGES` are English). Money and dates are formatted
+  with `toLocaleString(I18N.locale)`: `en-CA`, `ru-RU`, `uk-UA`.
+- On the quotes page the form carries `data-base="../../quotes/"` so the script finds
+  `insurers.json` and the rate tables, and the module import points at `../../quotes/engine.js`.
+- Terminology: `i18n/GLOSSARY.md`. Fixed items (company name, product names, "Super Visa",
+  the licence line, address, phone, URLs) are listed there and are never translated.
+
+How to add a page in all three languages:
+
+1. Write the English page at the root (or in `advice/`), with canonical, hreflang (en, ru,
+   uk, x-default), `og:locale`, the switcher and the `i18n/en.js` include, copied from a
+   neighbouring page.
+2. Copy it to `ru/` and `uk/` at the same relative path. Set `<html lang>`, canonical,
+   `og:url`, `og:locale`, the switcher links and the script paths (`../i18n/ru.js` or
+   `../../i18n/ru.js`), then translate every visible string, `<title>`, meta descriptions,
+   alt texts and the JSON-LD `name` / `description` / `headline` fields. Keep ids, anchors,
+   links and images identical to the English page.
+3. Add the three URLs to `sitemap.xml` (with `xhtml:link` alternates) and the Russian and
+   Ukrainian URLs to `llms.txt`; add the page to `PAGES` in both scripts.
+4. Run `node scripts/check_i18n.mjs` (must pass) and `node scripts/browser_check.mjs`
+   (needs `playwright-core` and a Chromium binary; paths via `PW_CORE` and `CHROME`).
 
 ## Deploy
 
