@@ -6,9 +6,9 @@ JavaScript file. No server code, no database, no build step. Whatever is in this
 folder is the whole site.
 
 The mortgage site (www.investsure.ca) lives in its own repository and keeps its
-own look. This site deliberately uses a different palette (teal, sand, coral)
-and different fonts (Outfit, Inter) so the two lines read as two products of
-the same company.
+own look. This site uses the Investsure navy and lime green of the illustration
+pack on a warm sand background, and different fonts (Outfit, Inter), so the two
+lines read as two products of the same company.
 
 ## Files
 
@@ -25,6 +25,7 @@ the same company.
 | `quotes/engine.test.mjs` | Hand-computed test cases; run `node --test quotes/engine.test.mjs` |
 | `insurance.css`, `insurance.js` | Shared styles and behaviour (mobile menu, plan helper) |
 | `investsure-logo.png` | Logo, also used as the favicon |
+| `img/` | Illustrations (WebP) and small icons (PNG); sources and sizes in `img/CREDITS.md` |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | For search engines and AI assistants |
 | `CNAME` | Tells GitHub Pages the custom domain: `insurance.investsure.ca` |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
