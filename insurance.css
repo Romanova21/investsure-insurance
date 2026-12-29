@@ -318,3 +318,11 @@ footer.site .logo img{width:160px}
 footer.site .legal{border-top:1px solid rgba(243,237,227,.18);margin-top:34px;padding-top:22px;font-size:13.5px;line-height:1.6;max-width:90ch}
 footer.site .legal p{margin-bottom:8px}
 footer.site .legal b{color:var(--on-navy)}
+
+/* licence block with the real licence holder */
+.licence-grid{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:start}
+.licence-portrait{margin:0}
+.licence-portrait img{width:100%;height:auto;border-radius:14px;display:block;box-shadow:0 10px 30px rgba(11,47,87,.18)}
+.licence-portrait figcaption{margin-top:10px;font-size:13px;line-height:1.4;color:var(--ink-3,#4a5a6a)}
+.licence-portrait figcaption b{display:block;font-size:14px;color:var(--navy,#0b2f57)}
+@media (max-width:720px){.licence-grid{grid-template-columns:1fr}.licence-portrait{max-width:220px}}
