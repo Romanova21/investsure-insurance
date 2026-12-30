@@ -356,7 +356,8 @@ footer.site .legal b{color:var(--on-navy)}
   .strip--titled img{height:150px;border-radius:var(--radius);box-shadow:var(--shadow)}
   .strip--titled h2{position:static;transform:none;max-width:none;font-size:27px;margin:14px 0 4px;text-shadow:none}
 }
-@media (prefers-color-scheme: dark){.strip--titled h2{color:#0b2f57}}
+@media (prefers-color-scheme: dark) and (min-width:721px){.strip--titled h2{color:#0b2f57}}
+@media (prefers-color-scheme: dark) and (max-width:720px){.strip--titled{border:0}.strip--titled h2{color:#f3ede3}}
 
 /* ---------- footer: social links ---------- */
 footer.site .social{margin-top:22px}
