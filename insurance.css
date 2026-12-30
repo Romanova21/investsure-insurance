@@ -352,12 +352,12 @@ footer.site .legal b{color:var(--on-navy)}
 .strip--titled h2::before{display:none}
 .group .group-body{grid-template-columns:1fr}
 @media (max-width:720px){
-  .strip--titled{height:auto;display:flex;flex-direction:column;background:none;box-shadow:none;border-radius:0}
-  .strip--titled img{height:150px;border-radius:var(--radius);box-shadow:var(--shadow)}
-  .strip--titled h2{position:static;transform:none;max-width:none;font-size:27px;margin:14px 0 4px;text-shadow:none}
+  .strip--titled{height:176px}
+  .strip--titled img{object-position:60% 50%}
+  .strip--titled h2{left:12px;right:12px;bottom:12px;top:auto;transform:none;max-width:none;font-size:21px;line-height:1.15;color:#fff;background:rgba(11,47,87,.86);padding:8px 12px 9px;border-radius:10px;text-shadow:none;backdrop-filter:blur(2px)}
 }
 @media (prefers-color-scheme: dark) and (min-width:721px){.strip--titled h2{color:#0b2f57}}
-@media (prefers-color-scheme: dark) and (max-width:720px){.strip--titled{border:0}.strip--titled h2{color:#f3ede3}}
+@media (prefers-color-scheme: dark) and (max-width:720px){.strip--titled{border:0}.strip--titled h2{color:#fff;background:rgba(5,22,40,.9)}}
 
 /* ---------- footer: social links ---------- */
 footer.site .social{margin-top:22px}
