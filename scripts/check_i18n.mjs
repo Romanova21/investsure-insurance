@@ -40,6 +40,12 @@ const ALLOW = [
   "Visitor to Canada", "Travel Leisure Plan", "International Student Plan", "Expat Essential", "Super Visa",
   "Campbell St., Winnipeg, MB", "Outfit", "Inter", "Star, Select+, Select, Standard+, Standard"
 ];
+/* Footer .social links per language (main site: knowledge/SOCIAL_LINKS_2026-12-30.md): exact URLs, this order; English has no Facebook */
+const SOCIAL = {
+  en: ["https://www.instagram.com/investsure.ca/"],
+  ru: ["https://www.instagram.com/mortgage_ca_rus/", "https://www.facebook.com/profile.php?id=61597585591100"],
+  uk: ["https://www.instagram.com/mortgage_ca/", "https://www.facebook.com/profile.php?id=61597650268198", "https://facebook.com/groups/883407731067248", "https://t.me/MortgageBrokerCA"]
+};
 
 const failures = [];
 const fail = (m) => failures.push(m);
@@ -66,8 +72,11 @@ function analyse(lang, page) {
   if (!exists(file)) { fail(`${file}: missing`); return null; }
   const html = read(file);
   const dir = path.posix.dirname(file);
-  /* tags are taken from the markup only: HTML built inside <script> (e.g. href="' + esc(link) + '") is JS, not a link */
-  const tags = allTags(html.replace(/<script\b[\s\S]*?<\/script>/gi, ""));
+  /* tags are taken from the markup only: HTML built inside <script> (e.g. href="' + esc(link) + '") is JS, not a link.
+     The footer .social block differs by language on purpose and is checked against SOCIAL instead of English parity. */
+  const socialBlock = (html.match(/<div class="social">[\s\S]*?<\/div>/) || [""])[0];
+  const social = [...socialBlock.matchAll(/<a href="([^"]+)"/g)].map(m => m[1]);
+  const tags = allTags(html.replace(socialBlock, "").replace(/<script\b[\s\S]*?<\/script>/gi, ""));
   const ids = new Set(tags.map(t => t.attrs.id).filter(Boolean));
   const anchors = new Set(), external = [], images = [], relLinks = [];
   for (const t of tags) {
@@ -85,7 +94,7 @@ function analyse(lang, page) {
   }
   // JSON-LD
   const ld = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => m[1]);
-  return { lang, page, file, html, tags, ids, anchors, external, images, relLinks, ld };
+  return { lang, page, file, html, tags, ids, anchors, external, images, relLinks, ld, social };
 }
 
 /* ---------- visible text extraction for the English-run heuristic ---------- */
@@ -183,6 +192,11 @@ for (const page of PAGES) {
       else if (langs.some(l => !l.startsWith(lang))) fail(`${tag}: JSON-LD inLanguage ${langs.join(",")} expected ${lang}*`);
       if (!txt.includes(langUrl(lang, page.canon))) fail(`${tag}: JSON-LD does not mention the page URL ${langUrl(lang, page.canon)}`);
     }
+    // footer .social: exactly this language's links, byte-identical, in order; English pages carry no Facebook link at all
+    if (a.social.join("\n") !== SOCIAL[lang].join("\n")) fail(`${tag}: .social links are [${a.social.join(", ")}], expected [${SOCIAL[lang].join(", ")}]`);
+    if (lang === "en" && /facebook\.com/i.test(a.html)) fail(`${tag}: English page mentions facebook.com`);
+    const markup = a.html.replace(/<script\b[\s\S]*?<\/script>/gi, "");
+    for (const m of markup.matchAll(/<a href="(https:\/\/(?:www\.)?(?:instagram\.com|facebook\.com|t\.me)\/[^"]*)"/g)) if (!SOCIAL[lang].includes(m[1])) fail(`${tag}: social link outside the list for ${lang}: ${m[1]}`);
     // parity with English
     if (lang !== "en") {
       const diff = (A, B) => [...A].filter(x => !B.has(x));
