@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Порівняти ціни на страхування для подорожей і гостей Канади | Investsure Financial Inc. — Страхування</title>
-<meta name="description" content="Одна форма — ціни кількох страхових компаній. Порівняйте медичне страхування невідкладної допомоги для канадців, які їдуть за кордон, і для гостей Канади, зокрема за Super Visa, за опублікованими таблицями тарифів страхових компаній. Купуйте на сайті страхової компанії із закріпленим ліцензованим агентом Investsure.">
+<title>Порівняти ціни: подорожі та гості Канади | Investsure Financial</title>
+<meta name="description" content="Одна форма — ціни кількох страхових на поїздки за кордон і гостей Канади та Super Visa. Оцінка за опублікованими тарифами; остаточна ціна — на сайті страхової.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Порівняти ціни на страхування для подорожей і гостей Канади | Investsure Financial Inc.">
-<meta property="og:description" content="Одна форма — ціни кількох страхових компаній на поїздки за кордон і для гостей Канади та Super Visa. Оцінка за опублікованими таблицями тарифів; остаточну ціну показує сайт страхової компанії.">
+<meta property="og:title" content="Порівняти ціни: подорожі та гості Канади | Investsure Financial">
+<meta property="og:description" content="Одна форма — ціни кількох страхових на поїздки за кордон і гостей Канади та Super Visa. Оцінка за опублікованими тарифами; остаточна ціна — на сайті страхової.">
 <meta property="og:url" content="https://insurance.investsure.ca/uk/quotes/">
 <meta property="og:image" content="https://insurance.investsure.ca/investsure-logo.png">
 <meta name="twitter:card" content="summary">
@@ -34,7 +34,7 @@
 <header class="site">
   <div class="wrap">
     <a class="logo" href="../index.html" aria-label="Investsure Financial Inc. — Страхування, на головну">
-      <img src="../../investsure-logo.png" alt="Investsure Financial Inc." width="640" height="196">
+      <img src="../../investsure-logo-300.png" alt="Investsure Financial Inc." width="300" height="98">
     </a>
     <button class="menu-toggle" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Меню">
       <span></span><span></span><span></span>
@@ -70,8 +70,8 @@
   <section class="band band--white" id="compare">
     <div class="wrap">
       <div class="ptabs needs-js" role="tablist" aria-label="Продукт">
-        <button class="ptab" type="button" role="tab" id="tab-travel" data-product="travel-outside" aria-selected="true" aria-controls="quoteForm"><span class="ptab-t">Поїздки за кордон</span><span class="ptab-s">Мешканці Канади, які їдуть за кордон</span></button>
-        <button class="ptab" type="button" role="tab" id="tab-visitors" data-product="visitors-canada" aria-selected="false" aria-controls="visitorsForm" tabindex="-1"><span class="ptab-t">Гості Канади та Super Visa</span><span class="ptab-s">Батьки й родичі в гостях, нові іммігранти</span></button>
+        <button class="ptab" type="button" role="tab" id="tab-travel" data-product="travel-outside" aria-selected="true" aria-controls="panel-travel"><span class="ptab-t">Поїздки за кордон</span><span class="ptab-s">Мешканці Канади, які їдуть за кордон</span></button>
+        <button class="ptab" type="button" role="tab" id="tab-visitors" data-product="visitors-canada" aria-selected="false" aria-controls="panel-visitors" tabindex="-1"><span class="ptab-t">Гості Канади та Super Visa</span><span class="ptab-s">Батьки й родичі в гостях, нові іммігранти</span></button>
       </div>
 
       <div class="shead" id="shead-travel">
@@ -88,7 +88,8 @@
 
       <div class="quote-grid needs-js">
         <div>
-        <form class="qform" id="quoteForm" role="tabpanel" aria-labelledby="tab-travel" autocomplete="off" novalidate data-base="../../quotes/">
+        <div class="qpanel" id="panel-travel" role="tabpanel" aria-labelledby="tab-travel">
+        <form class="qform" id="quoteForm" autocomplete="off" novalidate data-base="../../quotes/">
           <div class="field">
             <label class="lbl" for="birthDate">Дата народження</label>
             <input type="date" id="birthDate" name="birthDate" required>
@@ -141,8 +142,10 @@
 
           <p class="qsummary" id="qsummary" aria-live="polite"></p>
         </form>
+        </div>
 
-        <form class="qform" id="visitorsForm" role="tabpanel" aria-labelledby="tab-visitors" autocomplete="off" novalidate hidden>
+        <div class="qpanel" id="panel-visitors" role="tabpanel" aria-labelledby="tab-visitors" hidden>
+        <form class="qform" id="visitorsForm" autocomplete="off" novalidate hidden>
           <div class="field">
             <label class="lbl" for="vBirthDate">Дата народження гостя</label>
             <input type="date" id="vBirthDate" name="vBirthDate" required>
@@ -190,6 +193,7 @@
 
           <p class="qsummary" id="vsummary" aria-live="polite"></p>
         </form>
+        </div>
         </div>
 
         <div>
@@ -241,7 +245,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <span class="logo"><img src="../../investsure-logo.png" alt="Investsure Financial Inc." width="640" height="196"></span>
+        <span class="logo"><img src="../../investsure-logo-300.png" alt="Investsure Financial Inc." width="300" height="98"></span>
         <ul>
           <li><b>Investsure Financial Inc.</b></li>
           <li>532 Campbell St., Winnipeg, MB R3N 1C1</li>
@@ -251,7 +255,7 @@
           <li><a class="site-link" href="https://investsure.ca" target="_blank" rel="noopener">Іпотека: investsure.ca</a></li>
         </ul>
         <div class="social">
-          <h4>Ми в соцмережах</h4>
+          <h3>Ми в соцмережах</h3>
           <ul>
             <li><a href="https://www.instagram.com/mortgage_ca/" target="_blank" rel="noopener"><svg class="so-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></li>
             <li><a href="https://www.facebook.com/profile.php?id=61597650268198" target="_blank" rel="noopener"><svg class="so-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 7.5h-1.4c-1.2 0-1.9.8-1.9 2V21M9.8 13h5"/></svg><span>Facebook — Свій Mortgage Broker</span></a></li>
@@ -260,20 +264,21 @@
           </ul>
         </div>
       </div>
-      <div><h4>Страхування</h4><ul>
+      <div><h3>Страхування</h3><ul>
         <li><a href="../index.html#visitors">Гості Канади та Super Visa</a></li>
         <li><a href="../index.html#travel-outside">Поїздки за кордон</a></li>
         <li><a href="index.html">Порівняти ціни</a></li>
         <li><a href="../index.html#students-expats">Студенти та експати</a></li>
         <li><a href="../index.html#before-you-buy">Перед покупкою</a></li>
       </ul></div>
-      <div><h4>Ще</h4><ul>
+      <div><h3>Ще</h3><ul>
         <li><a href="../advice/life.html">Страхування життя</a></li>
         <li><a href="../advice/illness.html">Критичні захворювання та непрацездатність</a></li>
         <li><a href="../advice/travel.html">Поїздки</a></li>
         <li><a href="../advice/visitors.html">Гості Канади</a></li>
         <li><a href="../about.html">Про нас</a></li>
         <li><a href="../about.html#contact">Контакти</a></li>
+        <li><a href="../privacy.html">Конфіденційність</a></li>
         <li><a href="https://www.investsure.ca/">Іпотека — www.investsure.ca</a></li>
       </ul></div>
     </div>
@@ -302,8 +307,8 @@ const together = $("together");
 
 /* Two products, two forms, one results column. The hash (#travel / #visitors) deep-links a tab. */
 const PRODUCTS = {
-  "travel-outside":  { form: "quoteForm",    tab: "tab-travel",   shead: "shead-travel",   disclaimer: "disclaimer",         summary: "qsummary", hash: "travel" },
-  "visitors-canada": { form: "visitorsForm", tab: "tab-visitors", shead: "shead-visitors", disclaimer: "disclaimerVisitors", summary: "vsummary", hash: "visitors" }
+  "travel-outside":  { form: "quoteForm",    panel: "panel-travel",   tab: "tab-travel",   shead: "shead-travel",   disclaimer: "disclaimer",         summary: "qsummary", hash: "travel" },
+  "visitors-canada": { form: "visitorsForm", panel: "panel-visitors", tab: "tab-visitors", shead: "shead-visitors", disclaimer: "disclaimerVisitors", summary: "vsummary", hash: "visitors" }
 };
 function productFromHash(){ const h = (location.hash || "").replace("#", ""); return Object.keys(PRODUCTS).find(p => PRODUCTS[p].hash === h) || null; }
 let product = productFromHash() || "travel-outside";
@@ -361,6 +366,7 @@ function setProduct(p, pushHash){
     const tab = $(cfg.tab);
     tab.setAttribute("aria-selected", on ? "true" : "false");
     tab.tabIndex = on ? 0 : -1;
+    $(cfg.panel).hidden = !on;
     $(cfg.form).hidden = !on;
     $(cfg.shead).hidden = !on;
     $(cfg.disclaimer).hidden = !on;

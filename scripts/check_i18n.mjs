@@ -25,6 +25,7 @@ const LANGS = ["en", "ru", "uk"];
 const PAGES = [
   { file: "index.html", canon: "" },
   { file: "about.html", canon: "about.html" },
+  { file: "privacy.html", canon: "privacy.html" },
   { file: "advice/index.html", canon: "advice/index.html" },
   { file: "advice/life.html", canon: "advice/life.html" },
   { file: "advice/illness.html", canon: "advice/illness.html" },

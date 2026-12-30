@@ -29,7 +29,7 @@ const date = args.includes("--date") ? args[args.indexOf("--date") + 1] : new Da
 const PORT = 8765 + Math.floor(Math.random() * 100);
 const BASE = `http://127.0.0.1:${PORT}/`;
 
-const PAGES = ["index.html", "about.html", "advice/index.html", "advice/life.html", "advice/illness.html", "advice/travel.html", "advice/visitors.html", "quotes/index.html"];
+const PAGES = ["index.html", "about.html", "privacy.html", "advice/index.html", "advice/life.html", "advice/illness.html", "advice/travel.html", "advice/visitors.html", "quotes/index.html"];
 const CYR = /[Ѐ-ӿ]/;
 const failures = [];
 const fail = (m) => { failures.push(m); console.log("  FAIL " + m); };

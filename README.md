@@ -18,6 +18,8 @@ lines read as two products of the same company.
 | `advice/index.html` | List of the four advice pages |
 | `advice/life.html`, `advice/illness.html`, `advice/travel.html`, `advice/visitors.html` | Advice pages, one topic each |
 | `about.html` | Who we are, how it works, licence and complaints, contact (`#contact`) |
+| `privacy.html` | Privacy notice: the site collects no personal data itself, quotes are computed in the browser, purchases happen on the insurer's site, PIPEDA; linked from every footer (draft for owner review) |
+| `404.html` | Not-found page in site style with links to the three home pages; root-relative links, the GitHub Pages path prefix is added by a script |
 | `quotes/index.html` | Compare prices: two product tabs (travel outside Canada; visitors to Canada and Super Visa), a price card per insurer, worked out in the browser |
 | `quotes/engine.js` | The quote engine: pure functions, no DOM, no network (`quoteTravelOutside`, `quoteVisitorsCanada`, `compare`) |
 | `quotes/insurers.json` | Registry of insurer products: which are live, which rate file, which agent link |
@@ -29,7 +31,7 @@ lines read as two products of the same company.
 | `i18n/GLOSSARY.md` | en / ru / uk terminology; the reference for any new text |
 | `scripts/check_i18n.mjs` | Quality gate: the three versions of every page have the same ids, anchors, links and images, correct hreflang, no untranslated English |
 | `scripts/browser_check.mjs` | Headless Chromium: every page in every language renders, the helper and the calculator work, no console errors |
-| `investsure-logo.png` | Logo, also used as the favicon |
+| `investsure-logo.png`, `investsure-logo-300.png` | Logo: the original (811 px) for og:image, JSON-LD and the favicon; the 300 px version (5 KB) in the header and footer of every page |
 | `img/` | Illustrations (WebP) and small icons (PNG); sources and sizes in `img/CREDITS.md` |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | For search engines and AI assistants |
 | `CNAME` | Tells GitHub Pages the custom domain: `insurance.investsure.ca` |

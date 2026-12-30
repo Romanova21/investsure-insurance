@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page not found | Investsure Financial</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b2f57">
+<script>
+/* The host serves this one file for every missing address, including addresses under /ru/ and /uk/,
+   so nothing here may be relative. Links are root-relative ("/", "/ru/"), which is right on
+   insurance.investsure.ca; on the romanova21.github.io preview the site lives under
+   /investsure-insurance/ and the script below prefixes every link and asset with that. */
+(function () {
+  var m = location.pathname.match(/^\/investsure-insurance\//);
+  var root = m ? m[0] : "/";
+  document.documentElement.classList.add("js");
+  document.write('<link rel="icon" href="' + root + 'investsure-logo-300.png"><link rel="stylesheet" href="' + root + 'insurance.css">');
+  if (root !== "/") document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll('a[href^="/"], img[src^="/"], script[src^="/"]').forEach(function (el) {
+      var k = el.tagName === "A" ? "href" : "src", v = el.getAttribute(k);
+      if (v && v.indexOf("//") !== 0 && v.indexOf(root) !== 0) el.setAttribute(k, root + v.slice(1));
+    });
+  });
+})();
+</script>
+<noscript><link rel="stylesheet" href="/insurance.css"></noscript>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="Investsure Financial Inc. — Insurance, home">
+      <img src="/investsure-logo-300.png" alt="Investsure Financial Inc." width="300" height="98">
+    </a>
+    <nav class="lang" aria-label="Language">
+      <a href="/" lang="en" hreflang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="/ru/" lang="ru" hreflang="ru">RU</a><span class="sep" aria-hidden="true">·</span><a href="/uk/" lang="uk" hreflang="uk">UK</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="band band--navy hero">
+    <div class="wrap">
+      <span class="eyebrow">404</span>
+      <h1>This page does not exist.</h1>
+      <p class="lede">The address may have been typed wrongly, or the page has moved. The home page of the insurance site in each language:</p>
+      <div class="actions">
+        <a class="btn" href="/">English — Buy online</a>
+        <a class="btn btn--sand" href="/ru/" lang="ru" hreflang="ru">Русский — Купить онлайн</a>
+        <a class="btn btn--sand" href="/uk/" lang="uk" hreflang="uk">Українська — Купити онлайн</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="links">
+    <div class="wrap">
+      <div class="shead">
+        <h2>Or go straight to a page.</h2>
+      </div>
+      <ul class="plain-list">
+        <li><a href="/quotes/">Compare travel and visitor insurance prices</a> · <a href="/ru/quotes/" lang="ru">Сравнить цены</a> · <a href="/uk/quotes/" lang="uk">Порівняти ціни</a></li>
+        <li><a href="/advice/index.html">Insurance advice</a> · <a href="/ru/advice/index.html" lang="ru">Советы</a> · <a href="/uk/advice/index.html" lang="uk">Поради</a></li>
+        <li><a href="/about.html">About, licence and contact</a> · <a href="/ru/about.html" lang="ru">О нас</a> · <a href="/uk/about.html" lang="uk">Про нас</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="legal">
+      <p><b>Investsure Financial Inc.</b>, 532 Campbell St., Winnipeg, MB R3N 1C1 · <a href="tel:+12042991277">204-299-1277</a> · <a href="mailto:info@investsure.ca">info@investsure.ca</a></p>
+      <p>© 2026 Investsure Financial Inc. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

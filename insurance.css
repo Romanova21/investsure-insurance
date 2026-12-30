@@ -137,6 +137,8 @@ nav.main a.ext::after{content:" \2197";font-size:.85em}
 .band--deep .eyebrow{color:var(--green-pale)}
 .shead{max-width:760px;margin-bottom:clamp(28px,4vw,44px)}
 .shead h2{margin-bottom:.4em}
+.shead--article{margin-bottom:22px}.shead--article h2{font-size:clamp(23px,2.6vw,30px);margin:0}  /* advice pages: the h2 between the article line and the cards */
+.plain-list{display:grid;gap:10px;padding-left:20px;line-height:1.5}  /* 404 page */
 
 /* hero */
 .hero{position:relative;overflow:hidden}
@@ -294,7 +296,7 @@ mark.todo{background:var(--todo-bg);color:var(--todo-ink);border:1px dashed curr
 .qform .opt input{width:20px;height:20px;flex:none;margin:2px 0 0;accent-color:var(--navy)}
 .qform .hint{font-size:13.5px;color:var(--ink-2);margin:0}
 .qform .hint--auto{padding:10px 12px;background:var(--sand);border-radius:var(--radius-sm);color:var(--ink)}
-.qform [hidden],.qform[hidden],.shead[hidden],.disclaimer[hidden]{display:none}  /* fieldset/.field/.hint set display:grid above, which would beat the UA [hidden] rule */
+.qform [hidden],.qform[hidden],.qpanel[hidden],.shead[hidden],.disclaimer[hidden]{display:none}  /* fieldset/.field/.hint set display:grid above, which would beat the UA [hidden] rule */
 .qform .qsummary{font-size:14.5px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:14px;margin:0}
 .qerr{border:1.5px solid var(--error);background:var(--surface);color:var(--ink);border-radius:var(--radius-sm);padding:16px 18px;font-size:15.5px}
 .qerr b{color:var(--error)}
@@ -330,7 +332,7 @@ footer.site a{color:var(--on-navy)}
 footer.site a:hover{color:var(--green-pale)}
 .foot-grid{display:grid;gap:30px;grid-template-columns:1fr}
 @media (min-width:700px){.foot-grid{grid-template-columns:1.4fr 1fr 1fr}}
-footer.site h4{color:var(--on-navy);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
+footer.site h3{color:var(--on-navy);font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}  /* column headings are h3 (they follow the page's h2s) and keep the small-caps label look */
 footer.site ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer.site .logo{background:#f3ede3;padding:8px 12px;border-radius:10px;margin-bottom:18px}
 footer.site .logo img{width:160px}
