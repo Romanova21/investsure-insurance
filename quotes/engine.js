@@ -66,7 +66,7 @@ export const MESSAGES = {
   maxPolicyDays: (max, days) => `A visitor plan covers at most ${max} days. Your dates give ${days} days.`,
   amountOneOf: list => `The amount of insurance must be one of: ${list}.`,
   coverageStartInPast: "The coverage start date is in the past. Coverage starts no earlier than the day you buy it.",
-  notQuotableAge: (maxAge, age) => `The published table ends at age ${maxAge}; at ${age} there is no online price. Please contact us.`,
+  notQuotableAge: (maxAge, age) => `Rates are published up to age ${maxAge} inclusive; at ${age} there is no online price. Please contact us.`,
   superVisaDays: days => `Super Visa: coverage for ${days} days (one year), as the application requires.`,
   superVisaAmountBumped: min => `Super Visa requires at least ${min} of coverage; the amount was raised to ${min}.`,
   medicalQuestionsFromAge: fromAge => `From age ${fromAge} the insurer asks medical questions on its site; under ${fromAge} there are none.`,

@@ -17,7 +17,7 @@ window.I18N = {
       "visitors-no": { title: "Visitor to Canada",
         text: "Both plans are for a visitor who is not covered by a provincial health plan. Buy before they arrive; the insurer's site quotes the price for the dates of the visit before you pay." },
       "travel-one": { title: "One trip",
-        text: "A single-trip plan covers the dates of one trip. Buy it before you leave Canada, because once you are abroad it is too late." },
+        text: "A single-trip plan covers the dates of one trip. Buy it before you leave Canada, because your options shrink once you are abroad." },
       "travel-many": { title: "Several trips a year",
         text: "An annual multi-trip plan covers every trip up to a set number of days each time. For two or three trips a year it usually costs less than buying coverage each time." },
       "student": { title: "International student",
@@ -45,7 +45,7 @@ window.I18N = {
     perYearLine: (daysPerTrip) => "per year · unlimited trips up to " + daysPerTrip + " days each",
     classNote: (rateClass) => rateClass + " rate; the medical questionnaire may place you in a higher class.",
     fineLine: (age, band, ded, smoker, companion) => "Age " + age + " (" + band + ") · " + ded + " deductible" + (smoker ? " · smoker surcharge" : "") + (companion ? " · companion discount" : ""),
-    rateTableLine: (date) => "Rate table effective " + date + ". The insurer's site confirms the price.",
+    rateTableLine: (insurer, date) => insurer + " rate table effective " + date + ". The insurer's site confirms the price.",
     summarySingle: (age, start, end, days, ded) => "Age " + age + " on departure · " + start + " to " + end + " · " + days + " days, both dates counted · " + ded + " deductible",
     summaryMulti: (age, perTrip, ded) => "Age " + age + " · annual plan, " + perTrip + " days per trip · " + ded + " deductible",
     /* Visitors to Canada tab */
