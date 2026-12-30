@@ -379,7 +379,7 @@ const ENGINES = { quoteTravelOutside, quoteVisitorsCanada };
 
 /* registry = insurers.json; tables = { [insurerId]: rateTable } already loaded by the caller
    (the engine does no I/O). Returns entries sorted: priced quotes by premium, then
-   unavailable, then placeholders ("rates not loaded"). Input validation errors throw. */
+   unavailable, then placeholders ("quote on the insurer's site"). Input validation errors throw. */
 export function compare(registry, product, input, tables, options) {
   if (!registry || !registry.products || !registry.products[product]) throw new QuoteError(messages(options).unknownProduct(product));
   const engineName = registry.products[product].engine;
@@ -389,9 +389,9 @@ export function compare(registry, product, input, tables, options) {
   for (const ins of registry.insurers) {
     if (ins.productKind !== product) continue;
     const entry = { id: ins.id, insurer: ins.insurer, name: ins.name, status: ins.status, agentLink: ins.agentLink, buyLabel: ins.buyLabel || "Buy", includes: ins.includes || [], notes: ins.notes || "", quote: null, message: null };
-    if (ins.status !== "live") { entry.message = "rates not loaded"; entries.push(entry); continue; }
+    if (ins.status !== "live") { entry.message = "quote on the insurer's site"; entries.push(entry); continue; }
     const table = tables[ins.id];
-    if (!table) { entry.status = "missing"; entry.message = "rate table not loaded"; entries.push(entry); continue; }
+    if (!table) { entry.status = "missing"; entry.message = "quote on the insurer's site"; entries.push(entry); continue; }
     if (!engine) { entry.status = "missing"; entry.message = "no engine for this product yet"; entries.push(entry); continue; }
     entry.quote = engine(table, input, options);
     if (!entry.quote.available) entry.message = entry.quote.warnings[entry.quote.warnings.length - 1] || "not available";

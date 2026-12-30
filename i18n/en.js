@@ -39,7 +39,7 @@ window.I18N = {
     somethingWrong: "Something went wrong working out the price.",
     from: "from",
     noPrice: "No price for this case",
-    ratesNotLoaded: "Rates not loaded yet",
+    ratesNotLoaded: "Quote on the insurer's site",
     /* money is already formatted ("$28.90"); days and ages are numbers */
     perDayLine: (perDay, days) => perDay + " per day · " + days + " days",
     perYearLine: (daysPerTrip) => "per year · unlimited trips up to " + daysPerTrip + " days each",

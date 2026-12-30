@@ -3,7 +3,10 @@
    Usage: node scripts/check_i18n.mjs [--verbose]
    For every page triple (en at the root, ru/, uk/):
      - same set of id attributes and of in-page anchor targets;
-     - same external links (http/https/mailto/tel), same count, identical URLs;
+     - same external links (http/https/mailto/tel), same count, identical URLs, except that WhatsApp links
+       carry a prefilled text in the page language and main-site home links open /ru/ or /uk/ (WHATSAPP,
+       MAINSITE below: exact URL per language, checked separately);
+     - og:image / twitter:image point at the shared 1200x630 preview with width, height and a translated alt;
      - same number of <img> and the same image files (shared from the root, never copied);
      - every relative href/src resolves to an existing file; every #fragment exists in its target page;
      - <html lang>, canonical, the four hreflang links (en, ru, uk, x-default), og:locale, the
@@ -47,6 +50,17 @@ const SOCIAL = {
   ru: ["https://www.instagram.com/mortgage_ca_rus/", "https://www.facebook.com/profile.php?id=61597585591100"],
   uk: ["https://www.instagram.com/mortgage_ca/", "https://www.facebook.com/profile.php?id=61597650268198", "https://facebook.com/groups/883407731067248", "https://t.me/MortgageBrokerCA"]
 };
+/* Links that differ by language on purpose. Every WhatsApp link carries a prefilled greeting in the page language
+   (exact URL per language); every link to the main site's home opens the home in the page language.
+   For the English-parity comparison both are reduced to their language-free form (parity()), so a page cannot
+   drop or add such a link without failing; the per-language URL itself is checked separately. */
+const WHATSAPP = {
+  en: "https://wa.me/12042991277?text=Hello%20Investsure%20Financial%20Inc.%2C%20I%20have%20a%20question%20about%20travel%20or%20visitor%20insurance.",
+  ru: "https://wa.me/12042991277?text=" + encodeURIComponent("Здравствуйте, Investsure Financial Inc. У меня вопрос по страховке для поездки или для гостей Канады."),
+  uk: "https://wa.me/12042991277?text=" + encodeURIComponent("Доброго дня, Investsure Financial Inc. Маю питання щодо страховки для подорожі або для гостей Канади.")
+};
+const MAINSITE = { en: "https://www.investsure.ca/", ru: "https://www.investsure.ca/ru/", uk: "https://www.investsure.ca/uk/" };
+const parity = (u) => u.startsWith("https://wa.me/") ? "https://wa.me/12042991277" : /^https:\/\/www\.investsure\.ca\/(ru|uk)\/$/.test(u) ? MAINSITE.en : u;
 
 const failures = [];
 const fail = (m) => failures.push(m);
@@ -148,6 +162,17 @@ for (const page of PAGES) {
     if (ogl !== want) fail(`${tag}: og:locale ${ogl} expected ${want}`);
     const ogu = (a.html.match(/<meta property="og:url" content="([^"]+)">/) || [])[1];
     if (ogu !== langUrl(lang, page.canon)) fail(`${tag}: og:url ${ogu}`);
+    // social preview: one shared 1200x630 image, absolute URL, alt in the page language, large Twitter card
+    const meta = (sel) => (a.html.match(new RegExp(`<meta (?:property|name)="${sel}" content="([^"]*)">`)) || [])[1];
+    const OGI = SITE + "img/og-insurance.jpg";
+    if (meta("og:image") !== OGI) fail(`${tag}: og:image is ${meta("og:image")}, expected ${OGI}`);
+    if (meta("og:image:width") !== "1200" || meta("og:image:height") !== "630") fail(`${tag}: og:image:width/height must be 1200/630`);
+    const oga = meta("og:image:alt") || "";
+    if (!oga) fail(`${tag}: og:image:alt missing`);
+    else if ((lang !== "en") !== /[Ѐ-ӿ]/.test(oga)) fail(`${tag}: og:image:alt not in ${lang}: ${oga}`);
+    if (meta("twitter:card") !== "summary_large_image") fail(`${tag}: twitter:card must be summary_large_image`);
+    if (meta("twitter:image") !== OGI) fail(`${tag}: twitter:image is ${meta("twitter:image")}`);
+    if (!exists("img/og-insurance.jpg")) fail(`img/og-insurance.jpg is missing`);
     // scripts order
     const iI18n = a.html.indexOf(`i18n/${lang}.js"`), iIns = a.html.lastIndexOf(`insurance.js"`);
     if (iI18n < 0) fail(`${tag}: i18n/${lang}.js not included`);
@@ -192,11 +217,32 @@ for (const page of PAGES) {
       if (!langs.length) fail(`${tag}: JSON-LD has no inLanguage`);
       else if (langs.some(l => !l.startsWith(lang))) fail(`${tag}: JSON-LD inLanguage ${langs.join(",")} expected ${lang}*`);
       if (!txt.includes(langUrl(lang, page.canon))) fail(`${tag}: JSON-LD does not mention the page URL ${langUrl(lang, page.canon)}`);
+      // the agency node (full or compact) carries this language's sameAs, Canada in areaServed and the parent company in the page language
+      const agencies = [];
+      (function walk(n) { if (Array.isArray(n)) return n.forEach(walk); if (!n || typeof n !== "object") return; if (n["@type"] === "InsuranceAgency" && n["@id"] === SITE + "#agency") agencies.push(n); Object.values(n).forEach(walk); })(j);
+      if (!agencies.length) fail(`${tag}: JSON-LD has no InsuranceAgency node ${SITE}#agency (a bare @id reference is not enough)`);
+      for (const n of agencies) {
+        if (JSON.stringify(n.sameAs) !== JSON.stringify(SOCIAL[lang])) fail(`${tag}: JSON-LD sameAs is ${JSON.stringify(n.sameAs)}, expected ${SOCIAL[lang].join(", ")}`);
+        const areas = [].concat(n.areaServed || []);
+        if (!areas.some(x => x && x["@type"] === "Country" && x.name === "Canada")) fail(`${tag}: JSON-LD areaServed lacks Country Canada`);
+        const po = n.parentOrganization || {};
+        if (po["@id"] !== "https://www.investsure.ca/#org" || po.url !== MAINSITE[lang]) fail(`${tag}: JSON-LD parentOrganization must be https://www.investsure.ca/#org with url ${MAINSITE[lang]}`);
+        if (/geo|openingHours/.test(Object.keys(n).join())) fail(`${tag}: JSON-LD geo/openingHours are not verified; remove them`);
+      }
     }
     // footer .social: exactly this language's links, byte-identical, in order; English pages carry no Facebook link at all
     if (a.social.join("\n") !== SOCIAL[lang].join("\n")) fail(`${tag}: .social links are [${a.social.join(", ")}], expected [${SOCIAL[lang].join(", ")}]`);
     const markup = a.html.replace(/<script\b[\s\S]*?<\/script>/gi, "");
     for (const m of markup.matchAll(/<a href="(https:\/\/(?:www\.)?(?:instagram\.com|facebook\.com|t\.me)\/[^"]*)"/g)) if (!SOCIAL[lang].includes(m[1])) fail(`${tag}: social link outside the list for ${lang}: ${m[1]}`);
+    // WhatsApp: every link carries this language's prefilled text, byte-identical; at least one per page (footer)
+    const wa = a.external.filter(u => /^https:\/\/(api\.)?(wa\.me|whatsapp\.com)\//.test(u));
+    if (!wa.length) fail(`${tag}: no WhatsApp link`);
+    for (const u of wa) if (u !== WHATSAPP[lang]) fail(`${tag}: WhatsApp link must be ${WHATSAPP[lang]}, got ${u}`);
+    // main site: links to its home open the home in the page language; no bare https://investsure.ca
+    for (const u of a.external) {
+      if (/^https?:\/\/(www\.)?investsure\.ca\/?$/.test(u) && u !== MAINSITE[lang]) fail(`${tag}: main-site home link must be ${MAINSITE[lang]}, got ${u}`);
+      if (/^https:\/\/www\.investsure\.ca\/(ru|uk)\/$/.test(u) && u !== MAINSITE[lang]) fail(`${tag}: main-site link in another language: ${u}`);
+    }
     // parity with English
     if (lang !== "en") {
       const diff = (A, B) => [...A].filter(x => !B.has(x));
@@ -204,7 +250,7 @@ for (const page of PAGES) {
       if (mi.length || ex.length) fail(`${tag}: ids differ from English (missing: ${mi.join(",") || "-"}; extra: ${ex.join(",") || "-"})`);
       const ma = diff(en.anchors, a.anchors), ea = diff(a.anchors, en.anchors);
       if (ma.length || ea.length) fail(`${tag}: anchors differ (missing: ${ma.join(",") || "-"}; extra: ${ea.join(",") || "-"})`);
-      const se = [...en.external].sort().join("\n"), sa = [...a.external].sort().join("\n");
+      const se = en.external.map(parity).sort().join("\n"), sa = a.external.map(parity).sort().join("\n");
       if (en.external.length !== a.external.length || se !== sa) fail(`${tag}: external links differ (${a.external.length} vs ${en.external.length} in English)`);
       if (en.images.length !== a.images.length) fail(`${tag}: ${a.images.length} images, English has ${en.images.length}`);
       const imgSet = (x) => [...new Set(x.images.map(p => p.replace(/^(ru|uk)\//, "")))].sort().join("|");

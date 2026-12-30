@@ -189,13 +189,13 @@ test("roundMoney rounds half up to cents", () => {
   assert.equal(roundMoney(159.39000000000001), 159.39);
 });
 
-test("compare: live insurer priced first, placeholder listed as 'rates not loaded'", () => {
+test("compare: live insurer priced first, placeholder listed as 'quote on the insurer's site'", () => {
   const r = compare(registry, "travel-outside", { age: 40, days: 10 }, { "gms-travelstar": table }, { now: NOW });
   assert.equal(r.entries[0].id, "gms-travelstar");
   assert.equal(r.entries[0].quote.premium, 28.90);
   const ph = r.entries.find(e => e.id === "dest-leisure");
   assert.equal(ph.status, "placeholder");
-  assert.equal(ph.message, "rates not loaded");
+  assert.equal(ph.message, "quote on the insurer's site");
   assert.equal(ph.quote, null);
 });
 
@@ -206,7 +206,7 @@ test("compare: visitors-canada without tables reports GMS as missing and Destina
   assert.equal(g.status, "missing");
   const d = r.entries.find(e => e.id === "dest-visitors");
   assert.equal(d.status, "placeholder");
-  assert.equal(d.message, "rates not loaded");
+  assert.equal(d.message, "quote on the insurer's site");
 });
 
 /* ======================================================================== */
@@ -347,7 +347,7 @@ test("compare: visitors-canada with the GMS table live: GMS priced first, Destin
   assert.equal(r.entries[0].quote.premium, 2405.35);
   assert.equal(r.entries[0].agentLink, "https://online.gms.ca/cims/web/travel/broker.aspx?p=vtc&agentid=326259");
   const d = r.entries[1];
-  assert.equal(d.id, "dest-visitors"); assert.equal(d.status, "placeholder"); assert.equal(d.message, "rates not loaded");
+  assert.equal(d.id, "dest-visitors"); assert.equal(d.status, "placeholder"); assert.equal(d.message, "quote on the insurer's site");
   const r80 = compare(registry, "visitors-canada", { age: 80, days: 365 }, { "gms-visitors": vt }, { now: NOW });
   const g = r80.entries.find(e => e.id === "gms-visitors");
   assert.equal(g.quote.available, false);
@@ -358,5 +358,5 @@ test("compare: a live insurer whose table was not loaded is reported, not crashe
   const r = compare(registry, "travel-outside", { age: 40, days: 10 }, {}, { now: NOW });
   const g = r.entries.find(e => e.id === "gms-travelstar");
   assert.equal(g.status, "missing");
-  assert.equal(g.message, "rate table not loaded");
+  assert.equal(g.message, "quote on the insurer's site");
 });

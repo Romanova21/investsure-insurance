@@ -147,7 +147,9 @@ Live today:
 Each rate file's `verifiedBy` field says the table was transcribed from the
 brochure and the owner should confirm the current rates with the insurer.
 Destination Travel Leisure and Destination Visitor to Canada are registered as
-placeholders ("rates not loaded — API access requested 29.12.2026").
+placeholders (engine message "quote on the insurer's site"; the card shows
+"Quote on the insurer's site" with the insurer's quote link). Rates are not
+loaded for them; the client-facing texts carry no internal status wording.
 
 ### How the Destination API will plug in
 
@@ -168,7 +170,7 @@ The plan keeps the page's contract unchanged:
    shape above and returns it. The gateway logs no personal data beyond what
    the quote needs and accepts requests only from the site's origin.
 3. **Graceful fallback.** If the gateway is unreachable or returns an error,
-   the card falls back to the muted "Rates not loaded" state with the insurer's
+   the card falls back to the muted "Quote on the insurer's site" state with the insurer's
    quote link, exactly as today; the GMS price still shows. Tests for the
    adapter use recorded responses, never live calls.
 
@@ -192,8 +194,8 @@ The plan keeps the page's contract unchanged:
    `rateFile` (relative to `quotes/`), `agentLink`, `buyLabel`, `includes`
    (three or four short lines for the card), `notes`, and
    `status: "live"`. A placeholder is the same entry with `rateFile: null` and
-   `status: "placeholder"`; it shows on the page as a muted card "Rates not
-   loaded yet".
+   `status: "placeholder"`; it shows on the page as a muted card "Quote on
+   the insurer's site".
 3. **Agent link.** Use the insurer's link with the agent id, the same one used
    on `index.html`, so purchases are attributed to the licensed agent.
 4. **Test.** Add three or four hand-computed cases to `quotes/engine.test.mjs`
